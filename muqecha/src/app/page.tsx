@@ -1,9 +1,9 @@
-import Hero from "./components/Hero";
+import HomeSection from "./components/HomeSection";
 
 export default function Home() {
   return (
     <div>
-      <Hero />
+      <HomeSection />
     </div>
   );
 }

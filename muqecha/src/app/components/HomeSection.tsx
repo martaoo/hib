@@ -1,7 +1,7 @@
 import Link from "next/link";
 import Image from "next/image";
 
-const Home = () => {
+const HomeSection = () => {
   return (
     <div>
       <main>
@@ -36,4 +36,4 @@ const Home = () => {
     </div>
   );
 };
-export default Home;
+export default HomeSection;
