@@ -23,7 +23,7 @@ const Navbar = () => {
           navIsOpened ? "lg:hidden" : "hidden lg:hidden"
         }`}
       />
-      <header className="sticky top-0 w-full flex items-center h-20 border-b border-b-gray-100 dark:border-b-gray-900 z-40 bg-white/80 dark:bg-gray-950/80 backdrop-filter backdrop-blur-xl">
+      <header className="sticky top-0 w-full flex items-center text-white h-20 border-b border-b-gray-100 dark:border-b-gray-900 z-40 bg-black dark:bg-gray-950/80 backdrop-filter backdrop-blur-xl">
         <nav className="relative mx-auto lg:max-w-7xl w-full px-5 sm:px-10 md:px-12 lg:px-5 flex gap-x-5 justify-between items-center">
           <div className="flex items-center min-w-max">
             <Link href="/" className="relative flex items-center gap-2.5">
@@ -43,14 +43,14 @@ const Navbar = () => {
                   <path d="M2 12l10 5 10-5-10-5L2 12z" />
                 </svg>
               </span>
-              <span className="inline-flex text-lg font-bold text-indigo-950 dark:text-white">
+              <span className="inline-flex text-lg font-bold text-red-500 dark:text-white">
                 Muqecha Studios
               </span>
             </Link>
           </div>
           <div
             className={`
-          absolute top-full left-0 bg-white dark:bg-gray-950 lg:bg-transparent border-b border-gray-200 dark:border-gray-800 py-8 lg:py-0 px-5 sm:px-10 md:px-12 lg:px-0 lg:border-none w-full lg:top-0 lg:relative lg:w-max lg:flex lg:transition-none duration-300 ease-linear gap-x-6
+          absolute top-full left-0 bg-black dark:bg-gray-950 lg:bg-transparent border-b border-gray-200 dark:border-gray-800 py-8 lg:py-0 px-5 sm:px-10 md:px-12 lg:px-0 lg:border-none w-full lg:top-0 lg:relative lg:w-max lg:flex lg:transition-none duration-300 ease-linear gap-x-6
           ${
             navIsOpened
               ? "visible opacity-100 translate-y-0"
@@ -58,7 +58,7 @@ const Navbar = () => {
           }
           `}
           >
-            <ul className="flex flex-col lg:flex-row gap-6 lg:items-center text-gray-700 dark:text-gray-300 lg:w-full lg:justify-center">
+            <ul className="flex flex-col lg:flex-row gap-6 lg:items-center text-white dark:text-gray-300 lg:w-full lg:justify-center">
               <li>
                 <Link
                   href="#"
@@ -96,7 +96,7 @@ const Navbar = () => {
             <div className="flex flex-col sm:flex-row sm:items-center gap-4  lg:min-w-max mt-10 lg:mt-0">
               <a
                 href="#"
-                className="relative flex justify-center px-6 py-3 before:absolute before:inset-0 before:rounded-lg before:transition before:bg-red-500 dark:before:bg-red-500 text-indigo-600 dark:text-white hover:before:scale-105"
+                className="relative flex justify-center text-white px-6 py-3 before:absolute before:inset-0 before:rounded-lg before:transition before:bg-red-500 dark:before:bg-red-500 dark:text-white hover:before:scale-105"
               >
                 <span className="relative">Contact Us</span>
               </a>
@@ -108,26 +108,26 @@ const Navbar = () => {
                 toggleNavbar();
               }}
               aria-label="toggle navbar"
-              className="outline-none border-l border-l-indigo-100 dark:border-l-gray-800 pl-3 relative py-3"
+              className="outline-none border-l border-l-white dark:border-l-gray-800 pl-3 relative py-3"
             >
               <span
                 aria-hidden={true}
                 className={`
-              flex h-0.5 w-6 rounded bg-gray-800 dark:bg-gray-300 transition duration-300
+              flex h-0.5 w-6 rounded bg-red-500 dark:bg-gray-300 transition duration-300
               ${navIsOpened ? "rotate-45 translate-y-[.324rem]" : ""}
             `}
               ></span>
               <span
                 aria-hidden={true}
                 className={`
-              mt-2 flex h-0.5 w-6 rounded bg-gray-800 dark:bg-gray-300 transition duration-300
+              mt-2 flex h-0.5 w-6 rounded bg-red-500 dark:bg-gray-300 transition duration-300
               ${navIsOpened ? "-rotate-45 -translate-y-[.324rem]" : ""}
               `}
               />
               <span
                 aria-hidden={true}
                 className={`
-              mt-2 flex h-0.5 w-6 rounded bg-gray-800 dark:bg-gray-300 transition duration-300
+              mt-2 flex h-0.5 w-6 rounded bg-red-500 dark:bg-gray-300 transition duration-300
               ${navIsOpened ? "hidden" : ""}
               `}
               />
