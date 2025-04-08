@@ -1,4 +1,4 @@
-import HomeSection from "./components/HomeSection";
+import HomeSection from "./pages/HomeSection";
 
 export default function Home() {
   return (

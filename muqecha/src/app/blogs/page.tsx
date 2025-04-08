@@ -1,4 +1,4 @@
-import Blogs from "../components/Blogs";
+import Blogs from "../pages/Blogs";
 
 export default function Home() {
   return (

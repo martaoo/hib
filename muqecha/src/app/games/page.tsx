@@ -1,4 +1,4 @@
-import Games from "../components/Games";
+import Games from "../pages/Games";
 
 export default function Home() {
   return (
