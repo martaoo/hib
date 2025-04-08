@@ -61,7 +61,7 @@ const Navbar = () => {
             <ul className="flex flex-col lg:flex-row gap-6 lg:items-center text-white dark:text-gray-300 lg:w-full lg:justify-center">
               <li>
                 <Link
-                  href="#"
+                  href="/"
                   className="relative py-2.5 duration-300 ease-linear text-white after:absolute after:w-full after:left-0 after:bottom-0 after:h-px after:rounded-md after:origin-left after:ease-linear after:duration-300 after:scale-x-0 hover:after:scale-x-100 after:bg-red-600"
                 >
                   Home
@@ -69,7 +69,7 @@ const Navbar = () => {
               </li>
               <li>
                 <Link
-                  href="#"
+                  href="/about"
                   className="relative py-2.5 duration-300 ease-linear  after:absolute after:w-full after:left-0 after:bottom-0 after:h-px after:rounded-md after:origin-left after:ease-linear after:duration-300 after:scale-x-0 hover:after:scale-x-100 after:bg-red-600"
                 >
                   About Us
@@ -77,7 +77,7 @@ const Navbar = () => {
               </li>
               <li>
                 <Link
-                  href="#"
+                  href="/games"
                   className="relative py-2.5 duration-300 ease-linear  after:absolute after:w-full after:left-0 after:bottom-0 after:h-px after:rounded-md after:origin-left after:ease-linear after:duration-300 after:scale-x-0 hover:after:scale-x-100 after:bg-red-600"
                 >
                   Games
@@ -86,7 +86,7 @@ const Navbar = () => {
 
               <li>
                 <Link
-                  href="#"
+                  href="/blogs"
                   className="relative py-2.5 duration-300 ease-linear  after:absolute after:w-full after:left-0 after:bottom-0 after:h-px after:rounded-md after:origin-left after:ease-linear after:duration-300 after:scale-x-0 hover:after:scale-x-100 after:bg-red-600"
                 >
                   Blogs
@@ -94,12 +94,12 @@ const Navbar = () => {
               </li>
             </ul>
             <div className="flex flex-col sm:flex-row sm:items-center gap-4  lg:min-w-max mt-10 lg:mt-0">
-              <a
-                href="#"
+              <Link
+                href="/contact"
                 className="relative flex justify-center text-white px-6 py-3 before:absolute before:inset-0 before:rounded-lg before:transition before:bg-red-500 dark:before:bg-red-500 dark:text-white hover:before:scale-105"
               >
                 <span className="relative">Contact Us</span>
-              </a>
+              </Link>
             </div>
           </div>
           <div className="flex items-center lg:hidden">
