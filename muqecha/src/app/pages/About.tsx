@@ -1,5 +1,3 @@
-/* File: app/about/page.tsx */
-
 import Image from 'next/image';
 import Link from 'next/link';
 import React from 'react';
@@ -62,13 +60,14 @@ const About = () => {
 
       {/* Team Member Section */}
 <section className={styles.teamSection}>
+<h2 className={styles.teamTitle}>Our Team</h2>
   <div className={styles.teamContainer}>
     {/* Left: Profile Image */}
     <div className={styles.profileImage}>
       <Image
         src="/yohanes.jpg" 
         alt="Yohanes Fikru"
-        width={400}
+        width={350}
         height={500}
         className={styles.roundedImage}
       />
@@ -81,12 +80,53 @@ const About = () => {
         Studio Head <span>|</span> Unity Developer <span>|</span> Project Manager
       </p>
 
-      <div className={styles.projectGrid}>
-        <Image src="/astu-logo.png" alt="CSLC ASTU" width={180} height={100} />
-        <Image src="/goteb.png" alt="Goteb Game" width={180} height={100} />
-        <Image src="/cpu-game.png" alt="CPU Game" width={180} height={100} />
-        <Image src="/icpc.png" alt="ICPC" width={180} height={100} />
+    <main className={styles.container}>
+      <div className={styles.grid}>
+        <div className={styles.leftColumn}>
+          <div className={styles.topRow}>
+            <div className={styles.imageBo}>
+              <Image
+                src="/astu-logo.png"
+                alt="ASTU Logo"
+                width={300}
+                height={200}
+                className={styles.image}
+              />
+            </div>
+            <div className={styles.imageBo}>
+              <Image
+                src="/goteb.png"
+                alt="Goteb Game"
+                width={300}
+                height={200}
+                className={styles.image}
+              />
+            </div>
+          </div>
+          <div className={styles.bottomRow}>
+            <Image
+              src="/icpc.png"
+              alt="ICPC Foundation"
+              width={620}
+              height={200}
+              className={styles.image}
+            />
+          </div>
+        </div>
+
+        <div className={styles.rightColumn}>
+          <Image
+            src="/cpu-game.png"
+            alt="CPU Info"
+            width={300}
+            height={600}
+            className={styles.image}
+          />
+        </div>
       </div>
+    </main>
+  
+
     </div>
   </div>
 </section>
