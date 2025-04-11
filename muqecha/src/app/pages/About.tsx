@@ -1,10 +1,39 @@
+'use client'
+import { useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import React from 'react';
-import styles from './about.module.css';
+import styles from './About.module.css';
 
-
+const images = [
+  '/studio1.jpg',
+  '/studio2.jpg',
+  '/studio3.jpg',
+  '/studio4.jpg'
+];
 const About = () => {
+
+  const [currentIndex, setCurrentIndex] = useState(0);
+  const total = images.length;
+
+  const getImage = (index: number) => {
+    return images[index % total];
+  };
+
+  const handleNext = () => {
+    setCurrentIndex((prevIndex) => (prevIndex + 1) % total);
+  };
+
+  const handlePrev = () => {
+    setCurrentIndex((prevIndex) => (prevIndex - 1 + total) % total);
+  };
+
+  const handleImageClick = (img: string) => {
+    console.log('Clicked image:', img);
+    // You can add modal open or navigate here
+  };
+
+  //
   return (
     <main className={styles.main}>
       <section className={styles.heroSection}>
@@ -152,45 +181,83 @@ const About = () => {
         Art Director <span>|</span> 3D Artist <span>|</span> Unity Developer
       </p>
 
-      <div className={styles.artworkGrid}>
-        <Image src="/art1.png" alt="Artwork 1" width={180} height={100} />
-        <Image src="/art2.png" alt="Artwork 2" width={180} height={100} />
-        <Image src="/art3.png" alt="Artwork 3" width={180} height={100} />
-        <Image src="/art4.png" alt="Artwork 4" width={180} height={100} />
-        <Image src="/art5.png" alt="Artwork 5" width={180} height={100} />
-        <Image src="/astu-logo.png" alt="Artwork 6" width={180} height={100} />
+      <div className={styles.galleryContainer}>
+      <div className={styles.row}>
+        <div className={styles.imageWrapper}>
+          <Image src="/art1.png" alt="Image 1" width={300} height={200} />
+        </div>
+        <div className={styles.imageWrapper}>
+          <Image src="/art2.png" alt="Image 2" width={300} height={200} />
+        </div>
       </div>
+      <div className={styles.row}>
+        <div className={styles.imageWrapper}>
+          <Image src="/art3.png" alt="Image 3" width={300} height={200} />
+        </div>
+        <div className={styles.imageWrapper}>
+          <Image src="/art4.png" alt="Image 4" width={300} height={200} />
+        </div>
+        <div className={styles.imageWrapper}>
+          <Image src="/art5.png" alt="Image 5" width={250} height={150} />
+        </div>
+      </div>
+    </div>
     </div>
   </div>
 </section>
 
 {/* Studio Carousel Section */}
 <section className={styles.carouselSection}>
-  <h2 className={styles.carouselTitle}>Inside Our Studio</h2>
-  <div className={styles.carouselWrapper}>
-    <div className={styles.carouselImages}>
-      <Image src="/studio1.jpg" alt="Studio Photo 1" width={400} height={300} />
-      <Image src="/studio2.jpg" alt="Studio Photo 2" width={400} height={300} />
-    </div>
+      <h2 className={styles.carouselTitle}>Inside Our Studio</h2>
+      <div className={styles.carouselWrapper}>
+        <div className={styles.carouselImages}>
+          <div
+            className={styles.imageWrappe}
+            onClick={() => handleImageClick(getImage(currentIndex))}
+          >
+            <Image
+              src={getImage(currentIndex)}
+              alt={`Studio Photo ${currentIndex + 1}`}
+              width={400}
+              height={400}
+              className={styles.carouselImg}
+            />
+          </div>
+          <div
+            className={styles.imageWrappe}
+            onClick={() => handleImageClick(getImage(currentIndex + 1))}
+          >
+            <Image
+              src={getImage(currentIndex + 1)}
+              alt={`Studio Photo ${currentIndex + 2}`}
+              width={400}
+              height={400}
+              className={styles.carouselImg}
+            />
+          </div>
+        </div>
 
-    <div className={styles.carouselIndicators}>
-      <span className={`${styles.dot} ${styles.active}`}></span>
-      <span className={styles.dot}></span>
-      <span className={styles.dot}></span>
-      <span className={styles.dot}></span>
-    </div>
+        <div className={styles.carouselIndicators}>
+          {images.map((_, i) => (
+            <span
+              key={i}
+              className={`${styles.dot} ${
+                i === currentIndex ? styles.active : ''
+              }`}
+            ></span>
+          ))}
+        </div>
 
-    <div className={styles.carouselControls}>
-      <button className={styles.arrowBtn}>
-        <span className={styles.arrow}>&larr;</span>
-      </button>
-      <button className={styles.arrowBtnActive}>
-        <span className={styles.arrow}>&rarr;</span>
-      </button>
-    </div>
-  </div>
-</section>
-
+        <div className={styles.carouselControls}>
+          <button className={styles.arrowBtn} onClick={handlePrev}>
+            <span className={styles.arrow}>&larr;</span>
+          </button>
+          <button className={styles.arrowBtnActive} onClick={handleNext}>
+            <span className={styles.arrow}>&rarr;</span>
+          </button>
+        </div>
+      </div>
+    </section>
 
     </main>
   );
