@@ -112,7 +112,7 @@ const Footer = () => {
 
       {/* Copyright Notice */}
       <div className="text-center mt-8 text-sm border-t border-white pt-4">
-        Copyright © 2022 MUQECHA STUDIOS ALL RIGHT RESERVED
+        Copyright © 2025 MUQECHA STUDIOS ALL RIGHTS RESERVED
       </div>
     </footer>
   );
