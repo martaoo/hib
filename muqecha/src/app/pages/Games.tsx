@@ -1,8 +1,12 @@
 import Image from 'next/image';
-
+import { ChevronRight } from "lucide-react";
 const Games = () => {
   return (
     <main className='bg-black'>
+      <p className="flex items-center justify-center gap-1 text-sm text-white">
+          Home <ChevronRight size={16} strokeWidth={2} />
+          <span className="text-red-500 font-bold">Games</span>
+        </p>
       <p className='text-2xl text-center font-bold pt-20 mb-20 text-white'>
         We Develop Games with Creative Gameplay and <br /> Immersive Stories
       </p>
