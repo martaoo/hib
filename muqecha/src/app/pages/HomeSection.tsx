@@ -1,13 +1,11 @@
 "use client";
-import { useRef } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { Button } from "@/components/ui/button";
-import { Smartphone, Monitor } from "lucide-react";
+import AppStoreButtons from "../components/AppStoreButtons";
+import ServicesWeOffer from "../components/ServicesWeOffer";
 
 const HomeSection = () => {
-  const videoRef = useRef<HTMLVideoElement>(null);
-
   return (
     <section id="home" className="bg-[#121116] text-white">
       <div>
@@ -100,95 +98,30 @@ const HomeSection = () => {
 
           <div className="w-full max-w-5xl rounded-xl overflow-hidden shadow-lg">
             {/* Video element with source link */}
-            <video
-              ref={videoRef}
-              className="w-full aspect-video object-cover"
-              controls
-              preload="metadata"
-              poster="/placeholder.svg?height=720&width=1280"
-              playsInline
-            >
-              {/* Replace this URL with your actual video file URL */}
-              <source
-                src="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4"
-                type="video/mp4"
-              />
-              <track
-                kind="captions"
-                src="/path/to/captions.vtt"
-                srcLang="en"
-                label="English"
-              />
-              Your browser does not support the video tag.
-            </video>
+            <iframe
+              className="w-full aspect-video"
+              src="https://www.youtube.com/embed/oCFDhJQgqa0"
+              title="YouTube video player"
+              frameBorder="0"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              allowFullScreen
+            ></iframe>
           </div>
 
           {/* Custom video controls - optional, can be used instead of native controls */}
-          <div className="flex items-center justify-center mt-4 space-x-4">
-            <Link href="#">
-              <Button className="px-6 py-2 bg-red-500 text-white rounded-full hover:bg-red-600 transition-all duration-300 ease-in-out transform hover:scale-105">
-                Click to Play Game
-              </Button>
-            </Link>
+          <div className="flex  flex-col items-center justify-center p-4">
+            <div className="mb-8 text-center">
+              <h1 className="mb-2 text-3xl font-bold">Download Our App</h1>
+              <p className="text-gray-600">Available on iOS and Android</p>
+            </div>
+            <AppStoreButtons />
           </div>
         </div>
       </section>
 
-      {/* services we offer section */}
-
-      <section className="relative w-full py-4 md:py-24 text-center text-white">
-        {/* Dark overlay for background */}
-        <div className="absolute inset-0 bg-black/70 z-0"></div>
-
-        {/* Background image */}
-        <div className="absolute inset-0 z-[-1]">
-          <Image
-            src="/services-bg.png?height=800&width=1600"
-            alt="Background"
-            fill
-            className="object-cover"
-            priority
-          />
-        </div>
-
-        <div className="container mx-auto px-4 relative z-10 ">
-          <h2 className="text-2xl md:text-5xl font-bold mb-6 text-red-500">
-            Services We Offer
-          </h2>
-
-          <p className="max-w-2xl mx-auto my-20 text-gray-200">
-            At <strong>MUQECHA STUDIOS</strong>, we’re passionate about
-            delivering top-notch solutions tailored to your needs. Here’s what
-            we bring to the table:
-          </p>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-12">
-            {/* Mobile Game Development */}
-            <div className="flex flex-col items-center hover:scale-110 transition duration-300 ease-in-out">
-              <div className="bg-white rounded-full w-32 h-32 flex items-center justify-center mb-6 ">
-                <Smartphone className="w-16 h-16 text-red-500 " />
-              </div>
-              <h3 className="text-xl font-semibold">Mobile Game Development</h3>
-            </div>
-
-            {/* PC Game Development */}
-            <div className="flex flex-col items-center hover:scale-110 transition duration-300 ease-in-out">
-              <div className="bg-white rounded-full w-32 h-32 flex items-center justify-center mb-6">
-                <Monitor className="w-16 h-16 text-red-500" />
-              </div>
-              <h3 className="text-xl font-semibold">PC Game Development</h3>
-            </div>
-
-            {/* PS4 Game Development */}
-            <div className="flex flex-col items-center hover:scale-110 transition duration-300 ease-in-outhover:scale-110 transition duration-300 ease-in-out">
-              <div className="bg-white rounded-full w-32 h-32 flex items-center justify-center mb-6">
-                <div className="text-red-500 font-bold text-3xl">PS4</div>
-              </div>
-              <h3 className="text-xl font-semibold">PS4 Game Development</h3>
-            </div>
-          </div>
-        </div>
-      </section>
+      <div>
+        <ServicesWeOffer />
+      </div>
 
       {/* feature games section */}
       <section>
