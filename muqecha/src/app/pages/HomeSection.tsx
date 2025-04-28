@@ -30,7 +30,7 @@ const HomeSection = () => {
             </div>
 
             {/* Right Side: Game Controller Image */}
-            <div className="md:w-1/2  p-0 md:mt-0 flex justify-center">
+            <div className="md:w-1/2 p-0 md:mt-0 flex justify-center">
               <Image
                 src="/hero-image.png"
                 alt="Game Controller"
