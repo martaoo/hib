@@ -31,7 +31,7 @@ const StayInLoop = () => {
   return (
     <main className="bg-[#121116] text-white flex items-center justify-center w-full py-26 px-4">
       <div className="w-full max-w-6xl mx-auto">
-        <div className="rounded-2xl bg-red-500 shadow-lg">
+        <div className="rounded-2xl bg-[#B30000] shadow-lg">
           <div className="flex flex-col lg:flex-row items-center justify-between gap-4 p-4 sm:p-6 md:p-8">
             {/* Text content */}
             <div className="space-y-1 text-center lg:text-left">
@@ -69,11 +69,11 @@ const StayInLoop = () => {
                 <Button
                   type="submit"
                   disabled={isSubmitting || isSuccess}
-                  className="h-10 bg-white text-red-500 hover:bg-white/90 border-2 border-transparent hover:scale-105 transition-all duration-300 font-medium"
+                  className="h-10 bg-white text-[#B30000] hover:bg-white/90 border-2 border-transparent hover:scale-105 transition-all duration-300 font-medium"
                 >
                   {isSubmitting ? (
                     <span className="flex items-center gap-2">
-                      <span className="h-3 w-3 border-2 border-red-600 border-t-transparent rounded-full animate-spin"></span>
+                      <span className="h-3 w-3 border-2 border-[#B30000] border-t-transparent rounded-full animate-spin"></span>
                       Processing
                     </span>
                   ) : (

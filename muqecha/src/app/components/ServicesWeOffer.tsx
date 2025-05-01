@@ -4,7 +4,7 @@ export default function ServicesWeOffer() {
   return (
     <section className="relative w-full py-4 md:py-24 text-center text-white">
       {/* Dark overlay for background */}
-      <div className="absolute inset-0 bg-black/70 z-0"></div>
+      <div className="absolute inset-0 bg-[#121116] z-0"></div>
 
       {/* Background image */}
       <div className="absolute inset-0 z-[-1]">
@@ -18,7 +18,7 @@ export default function ServicesWeOffer() {
       </div>
 
       <div className="container mx-auto px-4 relative z-10 ">
-        <h2 className="text-2xl md:text-5xl font-bold mb-6 text-red-500">
+        <h2 className="text-3xl md:text-4xl font-bold mb-6 text-[#B30000]">
           Services We Offer
         </h2>
 
@@ -32,7 +32,7 @@ export default function ServicesWeOffer() {
           {/* Mobile Game Development */}
           <div className="flex flex-col items-center hover:scale-110 transition duration-300 ease-in-out">
             <div className="bg-white rounded-full w-32 h-32 flex items-center justify-center mb-6 ">
-              <Smartphone className="w-16 h-16 text-red-500 " />
+              <Smartphone className="w-16 h-16 text-[#B30000] " />
             </div>
             <h3 className="text-xl font-semibold">Mobile Game Development</h3>
           </div>
@@ -40,7 +40,7 @@ export default function ServicesWeOffer() {
           {/* PC Game Development */}
           <div className="flex flex-col items-center hover:scale-110 transition duration-300 ease-in-out">
             <div className="bg-white rounded-full w-32 h-32 flex items-center justify-center mb-6">
-              <Monitor className="w-16 h-16 text-red-500" />
+              <Monitor className="w-16 h-16 text-[#B30000]" />
             </div>
             <h3 className="text-xl font-semibold">PC Game Development</h3>
           </div>
@@ -48,7 +48,7 @@ export default function ServicesWeOffer() {
           {/* PS4 Game Development */}
           <div className="flex flex-col items-center hover:scale-110 transition duration-300 ease-in-outhover:scale-110 transition duration-300 ease-in-out">
             <div className="bg-white rounded-full w-32 h-32 flex items-center justify-center mb-6">
-              <div className="text-red-500 font-bold text-3xl">PS4</div>
+              <div className="text-[#B30000] font-bold text-3xl">PS4</div>
             </div>
             <h3 className="text-xl font-semibold">PS4 Game Development</h3>
           </div>

@@ -9,11 +9,11 @@ const Blogs = () => {
       <div className="container mx-auto text-center space-y-6">
         <p className="flex items-center justify-center gap-1 text-sm">
           Home <ChevronRight size={16} strokeWidth={2} />
-          <span className="text-red-500">News</span>
+          <span className="text-[#B30000]">News</span>
         </p>
-        <h1 className="text-3xl md:text-4xl font-bold text-red-500">
+        <h2 className="text-3xl md:text-4xl font-bold text-[#B30000]">
           Latest From the Muqecha Chronicles
-        </h1>
+        </h2>
         <p className="text-sm md:text-base text-white max-w-2xl mx-auto">
           Stay in the loop with behind-the-scenes updates, dev diaries, design
           deep-dives, and all things Muqecha. From epic game drops to creative
@@ -25,7 +25,7 @@ const Blogs = () => {
           <Input
             type="text"
             placeholder="Search"
-            className="peer w-full border-2 border-red-500 text-white pl-10 placeholder:text-white"
+            className="peer w-full border-2 border-[#B30000] text-white pl-10 placeholder:text-white focus:border-none"
           />
           <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-white peer-focus:hidden" />
         </div>
@@ -45,7 +45,7 @@ const Blogs = () => {
                 className="w-full rounded-lg object-cover"
               />
               <div className="flex items-center gap-4 text-sm">
-                <span className="bg-red-500 text-white px-4 py-1 rounded">
+                <span className="bg-[#B30000] text-white px-4 py-1 rounded">
                   Author
                 </span>
                 <span className="text-gray-400">· 5 min</span>
@@ -73,7 +73,7 @@ const Blogs = () => {
               />
               <div className="flex flex-col space-y-1 justify-center">
                 <div className="flex items-center gap-3 text-sm">
-                  <span className="bg-red-500 px-3 py-0.5 text-white rounded">
+                  <span className="bg-[#B30000] px-3 py-0.5 text-white rounded">
                     Author
                   </span>
                   <span className="text-gray-400">· 5 min</span>

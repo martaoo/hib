@@ -12,20 +12,19 @@ const HomeSection = () => {
         <main>
           <section className="flex flex-col md:flex-row items-center justify-between text-white pl-0">
             {/* Left Side: Text and Button */}
-            <div className="md:w-1/2 space-y-6 flex flex-col items-center">
-              <h1 className="text-5xl md:text-5xl lg:text-6xl font-bold">
-                Muqecha
+            <div className="md:w-1/2 pt-8 space-y-6 flex flex-col items-center">
+              <h1 className="text-6xl md:text-5xl lg:text-6xl  font-bold text-center md:text-left">
+                Muqecha{" "}
+                <span className="text-6xl text-[#B30000] ">Studios.</span>
               </h1>
-
-              <h2 className="text-5xl text-red-500 px-14">Studios</h2>
               <p className="text-wrap md:text-xl text-center">
                 &quot;Grind spices together to fuse <br /> them into something
                 better&quot;
               </p>
               <Link href="/about">
-                <button className="bg-red-500 text-white px-6 py-3 rounded-lg hover:bg-red-600 transition">
+                <Button className="rounded-lg bg-[#B30000] hover:scale-105 hover:bg-transparent hover:border-2 border-solid border-color-[#C70039] transition duration-300 ease-in-out">
                   More Detail
-                </button>
+                </Button>
               </Link>
             </div>
 
@@ -44,11 +43,11 @@ const HomeSection = () => {
       </div>
 
       {/* currently available games section */}
-      <section className="bg-[#121116] w-full py-12 md:py-20 bg-gray-900 text-white">
+      <section className="bg-[#121116] w-full py-12 md:py-20  text-white">
         <div className="container mx-auto px-4">
-          <h1 className="text-3xl md:text-4xl font-bold text-red-500 text-center mb-8 md:mb-16">
+          <h2 className="text-3xl md:text-4xl font-bold text-[#B30000] text-center mb-8 md:mb-16">
             Currently Available Game
-          </h1>
+          </h2>
 
           <div className="flex flex-col lg:flex-row gap-8 md:gap-12">
             <div className="w-full lg:w-1/2 flex justify-center lg:justify-start">
@@ -79,9 +78,9 @@ const HomeSection = () => {
 
               <div className="pt-4 md:pt-6 flex justify-start">
                 <a href="#" className="inline-block">
-                  <button className="px-6 py-2 bg-red-500 hover:bg-red-600 text-white font-medium rounded transition-colors">
+                  <Button className="rounded-lg bg-[#B30000] hover:scale-105 hover:bg-transparent hover:border-2 border-solid border-color-[#C70039] transition duration-300 ease-in-out">
                     More
-                  </button>
+                  </Button>
                 </a>
               </div>
             </div>
@@ -92,9 +91,9 @@ const HomeSection = () => {
       {/* the vidio section */}
       <section className="w-full max-w-7xl mx-auto px-4 md:px-6 py-10">
         <div className="flex flex-col items-center">
-          <h1 className="text-3xl md:text-4xl font-bold text-red-500 mb-8 text-center">
+          <h2 className="text-3xl md:text-4xl font-bold text-[#B30000] mb-10 text-center">
             Game Trailer
-          </h1>
+          </h2>
 
           <div className="w-full max-w-5xl rounded-xl overflow-hidden shadow-lg">
             {/* Video element with source link */}
@@ -126,9 +125,9 @@ const HomeSection = () => {
       {/* feature games section */}
       <section>
         <div className="flex flex-col justify-center mt-10">
-          <h1 className="flex text-center justify-center text-4xl font-bold text-red-500 py-8 space-y-16">
+          <h2 className="flex text-center justify-center text-3xl md:text-4xl font-bold text-[#B30000] py-8 space-y-16">
             Feature Games
-          </h1>
+          </h2>
           <h2 className="max-w-2xl text-lg font-bold mx-auto text-white">
             Check out some of our latest and most popular titles:
           </h2>
@@ -140,8 +139,8 @@ const HomeSection = () => {
                   <Image
                     src={`/img-${i}.png`}
                     alt="Game Controller"
-                    width={200}
-                    height={200}
+                    width={300}
+                    height={300}
                     className="object-contain aspect-square object-cover rounded-lg hover:scale-110 transition duration-300 ease-in-out"
                   />
                 </div>
@@ -152,7 +151,7 @@ const HomeSection = () => {
           {/* Centered Button */}
           <div className="flex justify-center mb-10 mt-8 pt-0">
             <Link href="#">
-              <Button className="rounded-lg bg-red-500 hover:scale-105 hover:bg-transparent hover:border-2 border-solid border-color-red-500 transition duration-300 ease-in-out">
+              <Button className="rounded-lg bg-[#B30000] hover:scale-105 hover:bg-transparent hover:border-2 border-solid border-color-[#B30000] transition duration-300 ease-in-out">
                 SEE ALL
               </Button>
             </Link>
