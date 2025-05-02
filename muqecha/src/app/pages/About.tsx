@@ -41,10 +41,12 @@ const About = () => {
           <div className={styles.breadcrumb}>
             <span>Home</span> <span className={styles.arrow}>&gt;</span> <span className={styles.highlight}>About us</span>
           </div>
-          <h1 className={styles.title}>Lorem Ipsum is simply dummy text of the printing and.</h1>
+          <h1 className={styles.title}>Welcome To Muqecha Game Studio.</h1>
           <p className={styles.description}>
-            Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry&apos;s
-            standard dummy text ever since the 1500s.
+           we believe games are more than just entertainment — they’re powerful tools for storytelling, creativity, and connection. 
+          Based in Ethiopia, we are a passionate team of developers, 
+          artists, and storytellers dedicated to crafting immersive gaming
+           experiences that inspire and engage players around the world.
           </p>
           <Link href="#">
             <button className={styles.cta}>Get in touch →</button>
@@ -166,9 +168,9 @@ const About = () => {
     {/* Left: Image */}
     <div className={styles.artistImage}>
       <Image
-        src="/Biruk.png" // 
+        src="/Biruk.png" 
         alt="Biruk Yohannes"
-        width={400}
+        width={350}
         height={500}
         className={styles.roundedImage}
       />
@@ -195,11 +197,10 @@ const About = () => {
           <Image src="/art3.png" alt="Image 3" width={300} height={200} />
         </div>
         <div className={styles.imageWrapper}>
-          <Image src="/art4.png" alt="Image 4" width={300} height={200} />
+          <Image src="/art4.png" alt="Image 4" width={300} height={200}
+          />
         </div>
-        <div className={styles.imageWrapper}>
-          <Image src="/art5.png" alt="Image 5" width={250} height={150} />
-        </div>
+    
       </div>
     </div>
     </div>
