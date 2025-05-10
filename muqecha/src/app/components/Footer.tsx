@@ -16,11 +16,11 @@ const Footer = () => {
         <div>
           <Link href="/">
             <Image
-              src="/muqecha_logo.png"
+              src="/Asset12.png"
               alt="Logo"
-              width={50}
-              height={50}
-              className="object-contain mb-4 ml-8 "
+              width={200}
+              height={200}
+              className="object-contain mb-4  "
             />
           </Link>
           <p className="text-sm">

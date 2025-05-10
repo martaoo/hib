@@ -49,7 +49,7 @@ const Navbar = () => {
               <li>
                 <Link
                   href="/"
-                  className="relative py-2.5 duration-300 ease-linear text-white after:absolute after:w-full after:left-0 after:bottom-0 after:h-px after:rounded-md after:origin-left after:ease-linear after:duration-300 after:scale-x-0 hover:after:scale-x-100 after:bg-red-600"
+                  className="relative py-2.5 duration-300 ease-linear text-white after:absolute after:w-full after:left-0 after:bottom-0 after:h-px after:rounded-md after:origin-left after:ease-linear after:duration-300 after:scale-x-0 hover:after:scale-x-100 focus:after:scale-x-100 after:bg-[#B30000]"
                 >
                   Home
                 </Link>
@@ -57,7 +57,7 @@ const Navbar = () => {
               <li>
                 <Link
                   href="/about"
-                  className="relative py-2.5 duration-300 ease-linear  after:absolute after:w-full after:left-0 after:bottom-0 after:h-px after:rounded-md after:origin-left after:ease-linear after:duration-300 after:scale-x-0 hover:after:scale-x-100 after:bg-red-600"
+                  className="relative py-2.5 duration-300 ease-linear text-white after:absolute after:w-full after:left-0 after:bottom-0 after:h-px after:rounded-md after:origin-left after:ease-linear after:duration-300 after:scale-x-0 hover:after:scale-x-100 focus:after:scale-x-100 after:bg-[#B30000]"
                 >
                   About Us
                 </Link>
@@ -65,22 +65,21 @@ const Navbar = () => {
               <li>
                 <Link
                   href="/games"
-                  className="relative py-2.5 duration-300 ease-linear  after:absolute after:w-full after:left-0 after:bottom-0 after:h-px after:rounded-md after:origin-left after:ease-linear after:duration-300 after:scale-x-0 hover:after:scale-x-100 after:bg-red-600"
+                  className="relative py-2.5 duration-300 ease-linear text-white after:absolute after:w-full after:left-0 after:bottom-0 after:h-px after:rounded-md after:origin-left after:ease-linear after:duration-300 after:scale-x-0 hover:after:scale-x-100 focus:after:scale-x-100 after:bg-[#B30000]"
                 >
                   Games
                 </Link>
               </li>
-
               <li>
                 <Link
                   href="/blogs"
-                  className="relative py-2.5 duration-300 ease-linear  after:absolute after:w-full after:left-0 after:bottom-0 after:h-px after:rounded-md after:origin-left after:ease-linear after:duration-300 after:scale-x-0 hover:after:scale-x-100 after:bg-red-600"
+                  className="relative py-2.5 duration-300 ease-linear text-white after:absolute after:w-full after:left-0 after:bottom-0 after:h-px after:rounded-md after:origin-left after:ease-linear after:duration-300 after:scale-x-0 hover:after:scale-x-100 focus:after:scale-x-100 after:bg-[#B30000]"
                 >
                   Blogs
                 </Link>
               </li>
             </ul>
-            <div className="flex flex-col sm:flex-row sm:items-center gap-4  lg:min-w-max mt-10 lg:mt-0">
+            <div className="flex flex-col sm:flex-row sm:items-center gap-4 lg:min-w-max mt-10 lg:mt-0">
               <Link
                 href="/contact"
                 className="relative flex justify-center text-white px-6 py-3 before:absolute before:inset-0 before:rounded-lg before:transition before:bg-[#B30000] dark:before:bg-[#B30000] dark:text-white hover:before:scale-105"
