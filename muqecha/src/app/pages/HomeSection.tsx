@@ -1,38 +1,74 @@
 "use client";
-import { useRef } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { Button } from "@/components/ui/button";
-import { Smartphone, Monitor } from "lucide-react";
+import AppStoreButtons from "../components/AppStoreButtons";
+import ServicesWeOffer from "../components/ServicesWeOffer";
+import { motion } from "framer-motion";
+import GameTimeline from "../components/Games-timline";
+
+// Animation Variants
+const fadeInUp = {
+  hidden: { opacity: 0, y: 30 },
+  visible: { opacity: 1, y: 0, transition: { duration: 0.8, ease: "easeOut" } },
+};
+
+const fadeIn = {
+  hidden: { opacity: 0 },
+  visible: { opacity: 1, transition: { duration: 0.6 } },
+};
+
+const scaleIn = {
+  hidden: { opacity: 0, scale: 0.8 },
+  visible: { opacity: 1, scale: 1, transition: { duration: 0.6 } },
+};
+
+const staggerContainer = {
+  hidden: {},
+  visible: {
+    transition: {
+      staggerChildren: 0.2,
+    },
+  },
+};
 
 const HomeSection = () => {
-  const videoRef = useRef<HTMLVideoElement>(null);
-
   return (
     <section id="home" className="bg-[#121116] text-white">
       <div>
         <main>
-          <section className="flex flex-col md:flex-row items-center justify-between text-white pl-0">
-            {/* Left Side: Text and Button */}
-            <div className="md:w-1/2 space-y-6 flex flex-col items-center">
-              <h1 className="text-5xl md:text-5xl lg:text-6xl font-bold">
-                Muqecha
+          <motion.section
+            className="flex flex-col md:flex-row items-center justify-between text-white pl-0"
+            variants={staggerContainer}
+            initial="hidden"
+            animate="visible"
+          >
+            {/* Left Side */}
+            <motion.div
+              className="md:w-1/2 pt-8 space-y-6 flex flex-col items-center"
+              variants={fadeInUp}
+            >
+              <h1 className="text-6xl md:text-5xl lg:text-6xl font-bold text-center md:text-left">
+                Muqecha <span className="text-[#B30000]">Studios.</span>
               </h1>
-
-              <h2 className="text-5xl text-red-500 px-14">Studios</h2>
-              <p className="text-wrap md:text-xl text-center">
+              <p className="md:text-xl text-center">
                 &quot;Grind spices together to fuse <br /> them into something
                 better&quot;
               </p>
               <Link href="/about">
-                <button className="bg-red-500 text-white px-6 py-3 rounded-lg hover:bg-red-600 transition">
-                  More Detail
-                </button>
+                <motion.div whileHover={{ scale: 1.05 }} variants={fadeInUp}>
+                  <Button className="rounded-lg bg-[#B30000] hover:bg-transparent hover:border-2 border-[#C70039] transition duration-300 ease-in-out">
+                    More Detail
+                  </Button>
+                </motion.div>
               </Link>
-            </div>
+            </motion.div>
 
-            {/* Right Side: Game Controller Image */}
-            <div className="md:w-1/2 p-0 md:mt-0 flex justify-center">
+            {/* Right Side Image */}
+            <motion.div
+              className="md:w-1/2 p-0 md:mt-0 flex justify-center"
+              variants={scaleIn}
+            >
               <Image
                 src="/hero-image.png"
                 alt="Game Controller"
@@ -40,21 +76,37 @@ const HomeSection = () => {
                 height={500}
                 className="object-contain"
               />
-            </div>
-          </section>
+            </motion.div>
+          </motion.section>
         </main>
       </div>
 
-      {/* currently available games section */}
-      <section className="bg-[#121116] w-full py-12 md:py-20 bg-gray-900 text-white">
-        <div className="container mx-auto px-4">
-          <h1 className="text-3xl md:text-4xl font-bold text-red-500 text-center mb-8 md:mb-16">
+      {/* Currently Available Game */}
+      <motion.section
+        className="bg-[#121116] w-full py-12 md:py-20 text-white"
+        initial="hidden"
+        whileInView="visible"
+        viewport={{ once: true }}
+        variants={staggerContainer}
+      >
+        <motion.div className="container mx-auto px-4">
+          <motion.h2
+            className="text-3xl md:text-4xl font-bold text-[#B30000] text-center mb-8 md:mb-16"
+            variants={fadeInUp}
+          >
             Currently Available Game
-          </h1>
+          </motion.h2>
 
-          <div className="flex flex-col lg:flex-row gap-8 md:gap-12">
+          <motion.div
+            className="flex flex-col lg:flex-row gap-8 md:gap-12"
+            variants={fadeIn}
+          >
             <div className="w-full lg:w-1/2 flex justify-center lg:justify-start">
-              <div className="relative w-full max-w-md lg:max-w-none">
+              <motion.div
+                className="relative w-full max-w-md lg:max-w-none"
+                whileHover={{ scale: 1.02 }}
+                variants={fadeIn}
+              >
                 <Image
                   src="/lomi-image.png"
                   alt="Game"
@@ -62,9 +114,12 @@ const HomeSection = () => {
                   height={600}
                   className="object-contain rounded-lg shadow-lg w-full"
                 />
-              </div>
+              </motion.div>
             </div>
-            <div className="w-full lg:w-1/2 flex flex-col space-y-4 md:space-y-6">
+            <motion.div
+              className="w-full lg:w-1/2 flex flex-col space-y-4 md:space-y-6"
+              variants={fadeInUp}
+            >
               <h2 className="font-bold text-lg md:text-xl">Game name: Lomi</h2>
               <h2 className="font-bold text-lg md:text-xl">
                 Game genre: Action
@@ -74,158 +129,111 @@ const HomeSection = () => {
                 survival game about a girl named Hilaria in the Ethiopian
                 holiday of <em>Timket</em>. She tries to survive bachelors
                 pursuing to hitch her as it is the tradition in Timket. Will
-                Hilaria finally find her freedom? Lomi looks to address the
-                culture of cat-calling and the detrimental effects it has on the
-                girls and women it primarily affects.
+                Hilaria finally find her freedom?
               </div>
 
-              <div className="pt-4 md:pt-6 flex justify-start">
-                <a href="#" className="inline-block">
-                  <button className="px-6 py-2 bg-red-500 hover:bg-red-600 text-white font-medium rounded transition-colors">
+              <motion.div className="pt-4 md:pt-6" whileHover={{ scale: 1.05 }}>
+                <a href="#">
+                  <Button className="rounded-lg bg-[#B30000] hover:bg-transparent hover:border-2 border-[#C70039] transition duration-300 ease-in-out">
                     More
-                  </button>
+                  </Button>
                 </a>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
+              </motion.div>
+            </motion.div>
+          </motion.div>
+        </motion.div>
+      </motion.section>
 
-      {/* the vidio section */}
-      <section className="w-full max-w-7xl mx-auto px-4 md:px-6 py-10">
-        <div className="flex flex-col items-center">
-          <h1 className="text-3xl md:text-4xl font-bold text-red-500 mb-8 text-center">
+      {/* Game Trailer Section */}
+      <motion.section
+        className="w-full max-w-7xl mx-auto px-4 md:px-6 py-10"
+        initial="hidden"
+        whileInView="visible"
+        viewport={{ once: true }}
+        variants={fadeInUp}
+      >
+        <motion.div className="flex flex-col items-center" variants={fadeInUp}>
+          <h2 className="text-3xl md:text-4xl font-bold text-[#B30000] mb-10 text-center">
             Game Trailer
-          </h1>
-
-          <div className="w-full max-w-5xl rounded-xl overflow-hidden shadow-lg">
-            {/* Video element with source link */}
-            <video
-              ref={videoRef}
-              className="w-full aspect-video object-cover"
-              controls
-              preload="metadata"
-              poster="/placeholder.svg?height=720&width=1280"
-              playsInline
-            >
-              {/* Replace this URL with your actual video file URL */}
-              <source
-                src="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4"
-                type="video/mp4"
-              />
-              <track
-                kind="captions"
-                src="/path/to/captions.vtt"
-                srcLang="en"
-                label="English"
-              />
-              Your browser does not support the video tag.
-            </video>
-          </div>
-
-          {/* Custom video controls - optional, can be used instead of native controls */}
-          <div className="flex items-center justify-center mt-4 space-x-4">
-            <Link href="#">
-              <Button className="px-6 py-2 bg-red-500 text-white rounded-full hover:bg-red-600 transition-all duration-300 ease-in-out transform hover:scale-105">
-                Click to Play Game
-              </Button>
-            </Link>
-          </div>
-        </div>
-      </section>
-
-      {/* services we offer section */}
-
-      <section className="relative w-full py-4 md:py-24 text-center text-white">
-        {/* Dark overlay for background */}
-        <div className="absolute inset-0 bg-black/70 z-0"></div>
-
-        {/* Background image */}
-        <div className="absolute inset-0 z-[-1]">
-          <Image
-            src="/services-bg.png?height=800&width=1600"
-            alt="Background"
-            fill
-            className="object-cover"
-            priority
-          />
-        </div>
-
-        <div className="container mx-auto px-4 relative z-10 ">
-          <h2 className="text-2xl md:text-5xl font-bold mb-6 text-red-500">
-            Services We Offer
           </h2>
+          <motion.div
+            className="w-full max-w-5xl rounded-xl overflow-hidden shadow-lg"
+            whileHover={{ scale: 1.01 }}
+          >
+            <iframe
+              className="w-full aspect-video"
+              src="https://www.youtube.com/embed/oCFDhJQgqa0"
+              title="YouTube video player"
+              frameBorder="0"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              allowFullScreen
+            ></iframe>
+          </motion.div>
 
-          <p className="max-w-2xl mx-auto my-20 text-gray-200">
-            At <strong>MUQECHA STUDIOS</strong>, we’re passionate about
-            delivering top-notch solutions tailored to your needs. Here’s what
-            we bring to the table:
-          </p>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-12">
-            {/* Mobile Game Development */}
-            <div className="flex flex-col items-center hover:scale-110 transition duration-300 ease-in-out">
-              <div className="bg-white rounded-full w-32 h-32 flex items-center justify-center mb-6 ">
-                <Smartphone className="w-16 h-16 text-red-500 " />
-              </div>
-              <h3 className="text-xl font-semibold">Mobile Game Development</h3>
+          <motion.div className="flex flex-col items-center justify-center p-4">
+            <div className="mb-8 text-center">
+              <h1 className="mb-2 text-3xl font-bold">Download Our App</h1>
+              <p className="text-gray-400">Available on iOS and Android</p>
             </div>
+            <AppStoreButtons />
+          </motion.div>
+        </motion.div>
+      </motion.section>
 
-            {/* PC Game Development */}
-            <div className="flex flex-col items-center hover:scale-110 transition duration-300 ease-in-out">
-              <div className="bg-white rounded-full w-32 h-32 flex items-center justify-center mb-6">
-                <Monitor className="w-16 h-16 text-red-500" />
-              </div>
-              <h3 className="text-xl font-semibold">PC Game Development</h3>
-            </div>
+      {/* Services */}
+      <ServicesWeOffer />
 
-            {/* PS4 Game Development */}
-            <div className="flex flex-col items-center hover:scale-110 transition duration-300 ease-in-outhover:scale-110 transition duration-300 ease-in-out">
-              <div className="bg-white rounded-full w-32 h-32 flex items-center justify-center mb-6">
-                <div className="text-red-500 font-bold text-3xl">PS4</div>
-              </div>
-              <h3 className="text-xl font-semibold">PS4 Game Development</h3>
-            </div>
+      {/* Feature Games */}
+      <motion.section
+        className="mt-10"
+        initial="hidden"
+        whileInView="visible"
+        viewport={{ once: true }}
+        variants={staggerContainer}
+      >
+        <motion.h2
+          className="text-center text-3xl md:text-4xl font-bold text-[#B30000] py-8"
+          variants={fadeInUp}
+        >
+          Feature Games
+        </motion.h2>
+        <motion.h2
+          className="max-w-2xl text-lg font-bold mx-auto text-white text-center"
+          variants={fadeIn}
+        >
+          Check out some of our latest and most popular titles:
+        </motion.h2>
+
+        {/* <motion.div
+          className="flex items-center justify-center my-10 px-4"
+          variants={fadeInUp}
+        >
+          <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
+            {[1, 2, 3, 4, 5, 6].map((i) => (
+              <motion.div key={i} whileHover={{ scale: 1.1 }}>
+                <Image
+                  src={`/img-${i}.png`}
+                  alt={`Game ${i}`}
+                  width={300}
+                  height={300}
+                  className="object-contain aspect-square object-cover rounded-lg"
+                />
+              </motion.div>
+            ))}
           </div>
-        </div>
-      </section>
-
-      {/* feature games section */}
-      <section>
-        <div className="flex flex-col justify-center mt-10">
-          <h1 className="flex text-center justify-center text-4xl font-bold text-red-500 py-8 space-y-16">
-            Feature Games
-          </h1>
-          <h2 className="max-w-2xl text-lg font-bold mx-auto text-white">
-            Check out some of our latest and most popular titles:
-          </h2>
-          <div className="flex items-center justify-center my-10 px-16">
-            <div className="grid grid-cols-3 gap-4 justify-center">
-              {/* Image blocks */}
-              {[1, 2, 3, 4, 5, 6].map((i) => (
-                <div key={i}>
-                  <Image
-                    src={`/img-${i}.png`}
-                    alt="Game Controller"
-                    width={200}
-                    height={200}
-                    className="object-contain aspect-square object-cover rounded-lg hover:scale-110 transition duration-300 ease-in-out"
-                  />
-                </div>
-              ))}
-            </div>
-          </div>
-
-          {/* Centered Button */}
-          <div className="flex justify-center mb-10 mt-8 pt-0">
-            <Link href="#">
-              <Button className="rounded-lg bg-red-500 hover:scale-105 hover:bg-transparent hover:border-2 border-solid border-color-red-500 transition duration-300 ease-in-out">
-                SEE ALL
-              </Button>
-            </Link>
-          </div>
-        </div>
-      </section>
+        </motion.div> */}
+        <GameTimeline />
+        <motion.div
+          className="flex justify-center "
+          whileHover={{ scale: 1.05 }}
+        >
+          <Link href="#">
+            <Button className="rounded-lg bg-[#B30000] hover:bg-transparent hover:border-2 border-[#B30000] transition duration-300 ease-in-out">
+              SEE ALL
+            </Button>
+          </Link>
+        </motion.div>
+      </motion.section>
     </section>
   );
 };

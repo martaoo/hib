@@ -8,9 +8,6 @@ import {
   FaLinkedinIn,
 } from "react-icons/fa";
 import { ChevronRight, PhoneCall, MapPinned } from "lucide-react";
-import dynamic from "next/dynamic";
-
-const LeafletMap = dynamic(() => import("../map/MapComponent"), { ssr: false });
 
 const ContactUs = () => {
   return (
@@ -24,23 +21,31 @@ const ContactUs = () => {
                 <span>
                   <ChevronRight size={16} strokeWidth={2} />
                 </span>
-                <span className="text-red-500 "> Contact Us</span>
+                <span className="text-[#B30000] "> Contact Us</span>
               </p>
-              <h1 className="text-3xl text-red-500 md:text-3xl lg:text-4xl font-bold ">
+              <h2 className="text-3xl text-[#B30000] md:text-3xl lg:text-4xl font-bold text-center md:text-left">
                 Reach Out to Muqecha Studios
-              </h1>
+              </h2>
               <p className="font-semibold text-sm text-center px-4 md:px-0">
                 Have a question, idea, or collaboration in mind? Drop us a
                 message — we’d love to hear from you!
               </p>
             </div>
           </div>
-          <div className=" flex flex-col md:flex-row items-center justify-center mt-20 pl-0 w-full h-[400px]">
-            <LeafletMap />
+          <div className="flex justify-center mt-20 w-full px-4">
+            <div className="w-full max-w-5xl aspect-video rounded-lg shadow-lg overflow-hidden">
+              <iframe
+                src="https://www.google.com/maps/embed?pb=!1m13!1m8!1m3!1d7880.757333904172!2d38.754078!3d9.029179!3m2!1i1024!2i768!4f13.1!3m2!1m1!2zOcKwMDEnNDUuMCJOIDM4wrA0NScxNC43IkU!5e0!3m2!1sen!2set!4v1746139405520!5m2!1sen!2set"
+                className="w-full h-full border-0"
+                allowFullScreen
+                loading="lazy"
+                referrerPolicy="no-referrer-when-downgrade"
+              ></iframe>
+            </div>
           </div>
 
           <div className="flex flex-col md:flex-row items-center justify-center space-y-8 md:space-y-0 md:space-x-16 mt-10">
-            <div className="flex flex-col items-center md:items-start pr-0 md:pr-16 border-b-2 md:border-b-0 md:border-r-2 border-red-500 pb-8 md:pb-0">
+            <div className="flex flex-col items-center md:items-start pr-0 md:pr-16 border-b-2 md:border-b-0 md:border-r-2 border-[#B30000] pb-8 md:pb-0">
               <p className="text-center md:text-left text-lg font-semibold">
                 Follow Us
               </p>
@@ -85,7 +90,7 @@ const ContactUs = () => {
               <p className="text-center md:text-left">+251938040352</p>
             </div>
 
-            <div className="flex flex-row items-center justify-center space-x-4 pl-0 md:pl-16 border-t-2 md:border-t-0 md:border-l-2 border-red-500 pt-8 md:pt-0">
+            <div className="flex flex-row items-center justify-center space-x-4 pl-0 md:pl-16 border-t-2 md:border-t-0 md:border-l-2 border-[#B30000] pt-8 md:pt-0">
               <MapPinned strokeWidth={1.25} />
               <p className="text-center md:text-left">Mexico, Addis Ababa</p>
             </div>
@@ -93,7 +98,7 @@ const ContactUs = () => {
 
           <div className="flex flex-col">
             <div className="flex flex-col items-center justify-center mt-10  px-4 md:px-0">
-              <h1 className="text-3xl text-red-500 md:text-3xl lg:text-4xl font-bold py-10">
+              <h1 className="text-3xl text-[#B30000] md:text-3xl lg:text-4xl font-bold py-10">
                 Say hello
               </h1>
               <p>
@@ -102,7 +107,7 @@ const ContactUs = () => {
               </p>
             </div>
             <div className="min-h-screen bg-[#121116] flex items-center justify-center">
-              <form className="w-full max-w-3xl bg-red-500/20 p-6 rounded-lg shadow-lg ">
+              <form className="w-full max-w-3xl bg-[#B30000]/20 p-6 rounded-lg shadow-lg ">
                 <div className="mt-4 text-white ">
                   <div className="flex flex-col md:flex-row md:space-x-6 space-y-6 md:space-y-0">
                     <div className="flex flex-col flex-1">
@@ -167,7 +172,7 @@ const ContactUs = () => {
                   <div className="mt-6 flex justify-end">
                     <Button
                       type="submit"
-                      className="bg-red-500 text-white font-bold py-3 px-8 rounded-md hover:bg-red-600 transition duration-300 ease-in-out focus:outline-none focus:ring-4 focus:ring-red-500"
+                      className="bg-[#B30000] text-white font-bold py-3 px-8 rounded-md hover:bg-red-600 transition duration-300 ease-in-out focus:outline-none focus:ring-4 focus:ring-red-500"
                     >
                       Get in Touch
                     </Button>

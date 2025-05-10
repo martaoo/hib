@@ -10,24 +10,23 @@ import {
 
 const Footer = () => {
   return (
-    <footer className="bg-red-500 text-white p-8 ">
+    <footer className="bg-[#B30000] text-white p-8 ">
       <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-4 gap-8">
         {/* Column 1: Logo and Description */}
         <div>
           <Link href="/">
             <Image
-              src="/logo.svg"
+              src="/Asset12.png"
               alt="Logo"
-              width={100}
-              height={40}
-              className="object-contain mb-4"
+              width={200}
+              height={200}
+              className="object-contain mb-4  "
             />
           </Link>
           <p className="text-sm">
-            Lorem ipsum is simply dummy text of the printing and typesetting
-            industry.
+            &quot;Grind spices together to fuse <br /> them into something
+            better&quot;
           </p>
-          <p className="mt-2 text-sm">@Logo</p>
         </div>
 
         {/* Column 2: About Us */}
@@ -111,7 +110,7 @@ const Footer = () => {
       </div>
 
       {/* Copyright Notice */}
-      <div className="text-center mt-8 text-sm border-t border-white pt-4">
+      <div className="text-center mt-4 text-sm border-t border-white pt-4">
         Copyright © 2025 MUQECHA STUDIOS ALL RIGHTS RESERVED
       </div>
     </footer>
