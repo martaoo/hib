@@ -74,6 +74,9 @@
   --sidebar-accent-foreground: oklch(0.205 0 0);
   --sidebar-border: oklch(0.922 0 0);
   --sidebar-ring: oklch(0.708 0 0);
+  --font-montserrat: "Montserrat", sans-serif;
+  --font-open-sans: "Open Sans", sans-serif;
+  --font-poppins: "Poppins", sans-serif;
 }
 
 .dark {
@@ -114,4 +117,16 @@
   * {
     @apply border-border outline-ring/50;
   }
+}
+
+.font-display {
+  font-family: var(--font-montserrat);
+}
+
+.font-body {
+  font-family: var(--font-open-sans);
+}
+
+.font-alt {
+  font-family: var(--font-poppins);
 }

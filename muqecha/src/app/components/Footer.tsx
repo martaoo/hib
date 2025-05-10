@@ -23,7 +23,7 @@ const Footer = () => {
               className="object-contain mb-4  "
             />
           </Link>
-          <p className="text-sm">
+          <p className="text-sm font-body">
             &quot;Grind spices together to fuse <br /> them into something
             better&quot;
           </p>
@@ -31,25 +31,25 @@ const Footer = () => {
 
         {/* Column 2: About Us */}
         <div>
-          <h3 className="text-lg font-bold mb-4">About us</h3>
+          <h3 className="text-lg font-bold mb-4 font-display">About us</h3>
           <ul className="space-y-2">
             <li>
-              <Link href="/about" className="hover:text-gray-300">
+              <Link href="/about" className="hover:text-gray-300 font-body">
                 Muqecha
               </Link>
             </li>
             <li>
-              <Link href="/about" className="hover:text-gray-300">
+              <Link href="/about" className="hover:text-gray-300 font-body">
                 About us
               </Link>
             </li>
             <li>
-              <Link href="/games" className="hover:text-gray-300">
+              <Link href="/games" className="hover:text-gray-300 font-body">
                 Games
               </Link>
             </li>
             <li>
-              <Link href="/contact" className="hover:text-gray-300">
+              <Link href="/contact" className="hover:text-gray-300 font-body">
                 Contact us
               </Link>
             </li>
@@ -58,18 +58,18 @@ const Footer = () => {
 
         {/* Column 3: Contact Us */}
         <div>
-          <h3 className="text-lg font-bold mb-4">Contact us</h3>
-          <p className="text-sm">Address: Mexico, Addis Ababa</p>
-          <p className="text-sm mt-2">
+          <h3 className="text-lg font-bold mb-4 font-display">Contact us</h3>
+          <p className="text-sm font-body">Address: Mexico, Addis Ababa</p>
+          <p className="text-sm mt-2 font-body">
             Email:{" "}
             <a
               href="mailto:yohanes.fikru@gmail.com"
-              className="hover:text-gray-300"
+              className="hover:text-gray-300 font-body"
             >
               yohanes.fikru@gmail.com
             </a>
           </p>
-          <p className="text-sm mt-2">Phone: +251938040352</p>
+          <p className="text-sm mt-2 font-body">Phone: +251938040352</p>
         </div>
 
         {/* Column 4: Social Media Icons (using react-icons) */}
@@ -110,7 +110,7 @@ const Footer = () => {
       </div>
 
       {/* Copyright Notice */}
-      <div className="text-center mt-4 text-sm border-t border-white pt-4">
+      <div className="text-center mt-4 text-sm border-t border-white pt-4 font-display">
         Copyright © 2025 MUQECHA STUDIOS ALL RIGHTS RESERVED
       </div>
     </footer>
