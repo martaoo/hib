@@ -13,6 +13,35 @@ const images = [
 ];
 const About = () => {
 
+  const [expandedCard, setExpandedCard] = useState<number | null>(null);
+
+
+
+const cards = [
+  {
+    title: 'Fresh Ideas',
+    shortText: 'At Muqecha, we thrive on generating fresh and impactful ideas that bring a new perspective to game development...',
+    fullText: `At Muqecha, we thrive on generating fresh and impactful ideas that bring a new perspective to game development.Our approach involves continuous brainstorming, team creativity sessions, and staying on the cutting edge of both 
+        design trends and storytelling techniques. We believe that a unique concept is the foundation of an unforgettable gaming experience.
+     `
+  },
+  {
+    title: 'Creative Design',
+    shortText: 'Our design philosophy blends aesthetics and functionality. At Muqecha, we craft visual worlds that captivate players ...',
+    fullText: `Our design philosophy blends aesthetics and functionality. At Muqecha, we craft visual worlds that captivate players while ensuring intuitive user experiences. From detailed character art to immersive environments, 
+        every visual element is carefully thought out to support the game's story and engagement.
+  `
+  },
+  {
+    title: 'On-Time Schedule',
+    shortText: 'Meeting deadlines is part of our culture. We use agile methodologies and robust planning tools to make sure our  projects...',
+    fullText: `Meeting deadlines is part of our culture. We use agile methodologies and robust planning tools to make sure our 
+        projects stay on track. From concept to deployment, we prioritize efficiency and clarity to deliver high-quality 
+        games on schedule — without compromising creativity.`
+  }
+];
+
+
   const [currentIndex, setCurrentIndex] = useState(0);
   const total = images.length;
 
@@ -60,34 +89,28 @@ const About = () => {
       </section>
 
       <section className={styles.whyUsSection}>
-        <h2 className={styles.whyTitle}>Why work with us</h2>
-        <div className={styles.cardsContainer}>
-          <div className={styles.card}>
-            <h3>Fresh Ideas</h3>
-            <p>
-              Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry&apos;s
-              standard dummy text ever since the 1500s,
-            </p>
-            <button className={styles.cardButton}>Read More</button>
-          </div>
-          <div className={styles.card}>
-            <h3>Creative Design</h3>
-            <p>
-              Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry&apos;s
-              standard dummy text ever since the 1500s,
-            </p>
-            <button className={styles.cardButton}>Read More</button>
-          </div>
-          <div className={styles.card}>
-            <h3>On-Time Schedule</h3>
-            <p>
-              Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry&apos;s
-              standard dummy text ever since the 1500s,
-            </p>
-            <button className={styles.cardButton}>Read More</button>
-          </div>
-        </div>
-      </section>
+  <h2 className={styles.whyTitle}>Why work with us</h2>
+  <div className={styles.cardsContainer}>
+    {cards.map((card, index) => (
+      <div className={styles.card} key={index}>
+        <h3>{card.title}</h3>
+        <p>
+          {expandedCard === index ? card.fullText : card.shortText}
+        </p>
+        <button
+          className={styles.cardButton}
+          onClick={() =>
+            setExpandedCard(expandedCard === index ? null : index)
+          }
+        >
+          {expandedCard === index ? 'Show Less' : 'Read More'}
+        </button>
+      </div>
+    ))}
+  </div>
+</section>
+
+
 
       {/* Team Member Section */}
 <section className={styles.teamSection}>
