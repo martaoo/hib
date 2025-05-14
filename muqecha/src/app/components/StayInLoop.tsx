@@ -35,10 +35,10 @@ const StayInLoop = () => {
           <div className="flex flex-col lg:flex-row items-center justify-between gap-4 p-4 sm:p-6 md:p-8">
             {/* Text content */}
             <div className="space-y-1 text-center lg:text-left">
-              <h2 className="text-xl text-white sm:text-2xl font-bold">
+              <h2 className="text-xl text-white sm:text-2xl font-bold font-display">
                 Stay in the loop
               </h2>
-              <p className="text-sm text-white max-w-md">
+              <p className="text-sm text-white max-w-md font-body">
                 Subscribe to receive the latest news and updates about Muqecha.
               </p>
             </div>
@@ -49,7 +49,7 @@ const StayInLoop = () => {
                 onSubmit={handleSubmit}
                 className="flex flex-col sm:flex-row gap-3 w-full sm:w-auto"
               >
-                <div className="relative w-full sm:w-auto">
+                <div className="relative w-full sm:w-auto font-body">
                   <Input
                     type="email"
                     value={email}
