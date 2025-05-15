@@ -89,7 +89,7 @@ const cards = [
         </div>
 
         <div className={styles.rightImage}>
-          <Image src="/muqecha logo.jpg" alt="Muqecha Studios" width={300} height={300} />
+          <Image src="Asset 19@2x.png" alt="Muqecha Studios" width={300} height={300} />
           <h2 className={styles.logoText}>Muqecha Studios</h2>
         </div>
       </section>
