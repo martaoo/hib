@@ -6,6 +6,7 @@ import AppStoreButtons from "../components/AppStoreButtons";
 import ServicesWeOffer from "../components/ServicesWeOffer";
 import { motion } from "framer-motion";
 import GameTimeline from "../components/Games-timline";
+import { montserrat, poppins, openSans } from "@/lib/fonts";
 
 // Animation Variants
 const fadeInUp = {
@@ -34,7 +35,10 @@ const staggerContainer = {
 
 const HomeSection = () => {
   return (
-    <section id="home" className="bg-[#121116] text-white">
+    <section
+      id="home"
+      className={`bg-[#121116] text-white ${openSans.className}`}
+    >
       <div>
         <main>
           <motion.section
@@ -48,10 +52,12 @@ const HomeSection = () => {
               className="md:w-1/2 pt-8 space-y-6 flex flex-col items-center"
               variants={fadeInUp}
             >
-              <h1 className="text-6xl md:text-5xl lg:text-6xl font-bold text-center md:text-left">
+              <h1
+                className={`text-6xl md:text-5xl lg:text-6xl font-bold text-center md:text-left ${montserrat.className}`}
+              >
                 Muqecha <span className="text-[#B30000]">Studios.</span>
               </h1>
-              <p className="md:text-xl text-center">
+              <p className={`md:text-xl text-center ${poppins.className}`}>
                 &quot;Grind spices together to fuse <br /> them into something
                 better&quot;
               </p>
@@ -91,7 +97,7 @@ const HomeSection = () => {
       >
         <motion.div className="container mx-auto px-4">
           <motion.h2
-            className="text-3xl md:text-4xl font-bold text-[#B30000] text-center mb-8 md:mb-16"
+            className={`text-3xl md:text-4xl font-bold text-[#B30000] text-center mb-8 md:mb-16 ${montserrat.className}`}
             variants={fadeInUp}
           >
             Currently Available Game
@@ -120,8 +126,14 @@ const HomeSection = () => {
               className="w-full lg:w-1/2 flex flex-col space-y-4 md:space-y-6"
               variants={fadeInUp}
             >
-              <h2 className="font-bold text-lg md:text-xl">Game name: Lomi</h2>
-              <h2 className="font-bold text-lg md:text-xl">
+              <h2
+                className={`font-bold text-lg md:text-xl ${poppins.className}`}
+              >
+                Game name: Lomi
+              </h2>
+              <h2
+                className={`font-bold text-lg md:text-xl ${poppins.className}`}
+              >
                 Game genre: Action
               </h2>
               <div className="text-base md:text-lg lg:text-xl">
@@ -153,7 +165,9 @@ const HomeSection = () => {
         variants={fadeInUp}
       >
         <motion.div className="flex flex-col items-center" variants={fadeInUp}>
-          <h2 className="text-3xl md:text-4xl font-bold text-[#B30000] mb-10 text-center">
+          <h2
+            className={`text-3xl md:text-4xl font-bold text-[#B30000] mb-10 text-center ${montserrat.className}`}
+          >
             Game Trailer
           </h2>
           <motion.div
@@ -172,7 +186,9 @@ const HomeSection = () => {
 
           <motion.div className="flex flex-col items-center justify-center p-4">
             <div className="mb-8 text-center">
-              <h1 className="mb-2 text-3xl font-bold">Download Our App</h1>
+              <h1 className={`mb-2 text-3xl font-bold ${montserrat.className}`}>
+                Download Our App
+              </h1>
               <p className="text-gray-400">Available on iOS and Android</p>
             </div>
             <AppStoreButtons />
@@ -192,37 +208,20 @@ const HomeSection = () => {
         variants={staggerContainer}
       >
         <motion.h2
-          className="text-center text-3xl md:text-4xl font-bold text-[#B30000] py-8"
+          className={`text-center text-3xl md:text-4xl font-bold text-[#B30000] py-8 ${montserrat.className}`}
           variants={fadeInUp}
         >
           Feature Games
         </motion.h2>
         <motion.h2
-          className="max-w-2xl text-lg font-bold mx-auto text-white text-center"
+          className={`max-w-2xl text-lg font-bold mx-auto text-white text-center ${poppins.className}`}
           variants={fadeIn}
         >
           Check out some of our latest and most popular titles:
         </motion.h2>
 
-        {/* <motion.div
-          className="flex items-center justify-center my-10 px-4"
-          variants={fadeInUp}
-        >
-          <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
-            {[1, 2, 3, 4, 5, 6].map((i) => (
-              <motion.div key={i} whileHover={{ scale: 1.1 }}>
-                <Image
-                  src={`/img-${i}.png`}
-                  alt={`Game ${i}`}
-                  width={300}
-                  height={300}
-                  className="object-contain aspect-square object-cover rounded-lg"
-                />
-              </motion.div>
-            ))}
-          </div>
-        </motion.div> */}
         <GameTimeline />
+
         <motion.div
           className="flex justify-center "
           whileHover={{ scale: 1.05 }}

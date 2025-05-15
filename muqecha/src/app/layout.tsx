@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
 import StayInLoop from "./components/StayInLoop";
+import { montserrat, openSans, poppins } from "@/lib/fonts";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -16,8 +17,11 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
-      <body className="flex flex-col min-h-screen">
+    <html
+      lang="en"
+      className={`${montserrat.variable} ${openSans.variable} ${poppins.variable}`}
+    >
+      <body className="font-body flex flex-col min-h-screen">
         <Navbar />
         <main className="flex-grow">{children}</main>
         <StayInLoop />

@@ -130,15 +130,15 @@ export default function GameTimeline() {
 
                 {/* Game title and date */}
                 <motion.div
-                  className="mt-4 flex flex-col items-center text-center"
+                  className="mt-4 flex flex-col items-center text-center font-display"
                   whileHover={{ y: -2 }}
                 >
-                  <h3 className="text-xl font-medium text-white sm:text-2xl md:text-3xl">
+                  <h3 className="text-xl font-medium text-white sm:text-2xl md:text-3xl font-display">
                     {game.title}
                   </h3>
                   <div className="flex items-center gap-1 mt-1">
                     <Calendar className="h-3 w-3 text-red-600" />
-                    <p className="text-sm text-red-600 sm:text-base md:text-lg">
+                    <p className="text-sm text-red-600 sm:text-base md:text-lg font-display">
                       {game.date}
                     </p>
                   </div>
@@ -171,10 +171,10 @@ export default function GameTimeline() {
                     transition={{ duration: 0.3 }}
                     style={{ zIndex: 20 }}
                   >
-                    <h4 className="mb-2 text-lg font-semibold text-white">
+                    <h4 className="mb-2 text-lg font-semibold text-white font-display">
                       {game.title}
                     </h4>
-                    <p className="mb-3 text-sm text-gray-300">
+                    <p className="mb-3 text-sm text-gray-300 font-body">
                       {game.description}
                     </p>
                     <div className="flex items-center gap-1 text-xs text-red-500">
