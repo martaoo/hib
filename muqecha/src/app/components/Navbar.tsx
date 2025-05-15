@@ -49,6 +49,7 @@ const Navbar = () => {
               <li>
                 <Link
                   href="/"
+                  onClick={closeNavbar}
                   className="relative py-2.5 duration-300 ease-linear text-white after:absolute after:w-full after:left-0 after:bottom-0 after:h-px after:rounded-md after:origin-left after:ease-linear after:duration-300 after:scale-x-0 hover:after:scale-x-100 focus:after:scale-x-100 after:bg-[#B30000]"
                 >
                   Home
@@ -57,6 +58,7 @@ const Navbar = () => {
               <li>
                 <Link
                   href="/about"
+                  onClick={closeNavbar}
                   className="relative py-2.5 duration-300 ease-linear text-white after:absolute after:w-full after:left-0 after:bottom-0 after:h-px after:rounded-md after:origin-left after:ease-linear after:duration-300 after:scale-x-0 hover:after:scale-x-100 focus:after:scale-x-100 after:bg-[#B30000]"
                 >
                   About Us
@@ -65,6 +67,7 @@ const Navbar = () => {
               <li>
                 <Link
                   href="/games"
+                  onClick={closeNavbar}
                   className="relative py-2.5 duration-300 ease-linear text-white after:absolute after:w-full after:left-0 after:bottom-0 after:h-px after:rounded-md after:origin-left after:ease-linear after:duration-300 after:scale-x-0 hover:after:scale-x-100 focus:after:scale-x-100 after:bg-[#B30000]"
                 >
                   Games
@@ -73,6 +76,7 @@ const Navbar = () => {
               <li>
                 <Link
                   href="/blogs"
+                  onClick={closeNavbar}
                   className="relative py-2.5 duration-300 ease-linear text-white after:absolute after:w-full after:left-0 after:bottom-0 after:h-px after:rounded-md after:origin-left after:ease-linear after:duration-300 after:scale-x-0 hover:after:scale-x-100 focus:after:scale-x-100 after:bg-[#B30000]"
                 >
                   Blogs
@@ -82,6 +86,7 @@ const Navbar = () => {
             <div className="flex flex-col sm:flex-row sm:items-center gap-4 lg:min-w-max mt-10 lg:mt-0">
               <Link
                 href="/contact"
+                onClick={closeNavbar}
                 className="relative flex justify-center text-white px-6 py-3 before:absolute before:inset-0 before:rounded-lg before:transition before:bg-[#B30000] dark:before:bg-[#B30000] dark:text-white hover:before:scale-105"
               >
                 <span className="relative">Contact Us</span>
