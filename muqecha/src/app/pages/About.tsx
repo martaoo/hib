@@ -67,9 +67,15 @@ const cards = [
     <main className={styles.main}>
       <section className={styles.heroSection}>
         <div className={styles.leftContent}>
+          
+           
           <div className={styles.breadcrumb}>
-            <span>Home</span> <span className={styles.arrow}>&gt;</span> <span className={styles.highlight}>About us</span>
+          
+            <Link href=""> <span>Home</span></Link>  <span className={styles.arrow}>&gt;</span> <span className={styles.highlight}> About us </span>
+        
           </div>
+           
+         
           <h1 className={styles.title}>Welcome To Muqecha Game Studio.</h1>
           <p className={styles.description}>
            we believe games are more than just entertainment — they’re powerful tools for storytelling, creativity, and connection. 
@@ -83,7 +89,11 @@ const cards = [
         </div>
 
         <div className={styles.rightImage}>
-          <Image src="/muqecha logo.jpg" alt="Muqecha Studios" width={300} height={300} />
+<<<<<<< HEAD
+          <Image src="Asset 19@2x.png" alt="Muqecha Studios" width={300} height={300} />
+=======
+          <Image src="/Asset 19@2x.png" alt="Muqecha Studios" width={150} height={100} />
+>>>>>>> main
           <h2 className={styles.logoText}>Muqecha Studios</h2>
         </div>
       </section>
