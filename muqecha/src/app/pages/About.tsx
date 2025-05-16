@@ -59,21 +59,22 @@ const cards = [
 
   const handleImageClick = (img: string) => {
     console.log('Clicked image:', img);
-    // You can add modal open or navigate here
+    
   };
 
-  //
   return (
     <main className={styles.main}>
       <section className={styles.heroSection}>
         <div className={styles.leftContent}>
           
            
+         
           <div className={styles.breadcrumb}>
-          
-            <Link href=""> <span>Home</span></Link>  <span className={styles.arrow}>&gt;</span> <span className={styles.highlight}> About us </span>
-        
-          </div>
+  <Link href="/"> <span>Home</span></Link>
+  <span className={styles.arrow}>&gt;</span>
+  <span className={styles.highlight}> About us </span>
+</div>
+
            
          
           <h1 className={styles.title}>Welcome To Muqecha Game Studio.</h1>
