@@ -90,7 +90,7 @@ const cards = [
 
         <div className={styles.rightImage}>
 <<<<<<< HEAD
-          <Image src="Asset 19@2x.png" alt="Muqecha Studios" width={300} height={300} />
+          
 =======
           <Image src="/Asset 19@2x.png" alt="Muqecha Studios" width={150} height={100} />
 >>>>>>> main
