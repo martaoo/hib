@@ -66,15 +66,9 @@
 }
  .rightImage {
   text-align: center;
-
+margin-right: 10rem;
 }
 
-.logoText {
-  margin-top: 1rem;
-  font-size: 3.75rem;
-  font-weight: bold;
-  color: white;
-}
 
 .whyUsSection {
   text-align: center;

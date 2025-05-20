@@ -52,24 +52,25 @@ const About = () => {
   };
 
   const handleImageClick = (img: string) => {
-    console.log("Clicked image:", img);
-    // You can add modal open or navigate here
+    console.log('Clicked image:', img);
+    
   };
 
-  //
   return (
     <main className={styles.main}>
       <section className={styles.heroSection}>
         <div className={styles.leftContent}>
+          
+           
+         
           <div className={styles.breadcrumb}>
-            <Link href="">
-              {" "}
-              <span>Home</span>
-            </Link>{" "}
-            <span className={styles.arrow}>&gt;</span>{" "}
-            <span className={styles.highlight}> About us </span>
-          </div>
+  <Link href="/"> <span>Home</span></Link>
+  <span className={styles.arrow}>&gt;</span>
+  <span className={styles.highlight}> About us </span>
+</div>
 
+           
+         
           <h1 className={styles.title}>Welcome To Muqecha Game Studio.</h1>
           <p className={styles.description}>
             we believe games are more than just entertainment — they’re powerful
@@ -83,15 +84,16 @@ const About = () => {
           </Link>
         </div>
 
-        <div className={styles.rightImage}>
-          <Image
-            src="/Asset 19@2x.png"
-            alt="Muqecha Studios"
-            width={150}
-            height={100}
-          />
-          <h2 className={styles.logoText}>Muqecha Studios</h2>
-        </div>
+       
+
+          
+<div className={styles.rightImage}>
+  <Image src="/Asset 19@2x.png" alt="Muqecha Studios" width={150} height={100} />
+  
+  {/* <h2 className={styles.logoText}>Muqecha Studios</h2> */}
+</div>
+
+         
       </section>
 
       <section className={styles.whyUsSection}>
