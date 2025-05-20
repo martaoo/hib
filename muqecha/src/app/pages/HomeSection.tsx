@@ -145,7 +145,7 @@ const HomeSection = () => {
               </div>
 
               <motion.div className="pt-4 md:pt-6" whileHover={{ scale: 1.05 }}>
-                <a href="#">
+                <a href="/games/detail">
                   <Button className="rounded-lg bg-[#B30000] hover:bg-transparent hover:border-2 border-[#C70039] transition duration-300 ease-in-out">
                     More
                   </Button>
@@ -226,7 +226,7 @@ const HomeSection = () => {
           className="flex justify-center "
           whileHover={{ scale: 1.05 }}
         >
-          <Link href="#">
+          <Link href="/games">
             <Button className="rounded-lg bg-[#B30000] hover:bg-transparent hover:border-2 border-[#B30000] transition duration-300 ease-in-out">
               SEE ALL
             </Button>
