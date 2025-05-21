@@ -128,7 +128,7 @@ const cards = [
       {/* Team Member Section */}
 <section className={styles.teamSection}>
 <h2 className={styles.teamTitle}>Our Team</h2>
-  <div className={styles.teamContainer}>
+  <div className={styles.profileContainer}>
     {/* Left: Profile Image */}
     <div className={styles.profileImage}>
       <Image
@@ -200,7 +200,7 @@ const cards = [
 
 {/* Artist Section */}
 <section className={styles.artistSection}>
-  <div className={styles.artistContainer}>
+  <div className={styles.profileContainer}>
     {/* Left: Image */}
     <div className={styles.artistImage}>
       <Image
