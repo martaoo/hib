@@ -5,6 +5,7 @@
   color: white;
   padding: 4rem 2rem;
   font-family: sans-serif;
+  
 }
 
 .heroSection {
@@ -12,7 +13,7 @@
   justify-content: space-between;
   align-items: center;
   flex-wrap: wrap;
-  margin-bottom: 5rem;
+  margin: 4rem 3rem;
 }
 
 .leftContent {
@@ -30,7 +31,7 @@
 }
 
 .highlight {
-  color: hsl(0, 0%, 6%);
+  color: #B30000;
 }
 
 .title {
@@ -63,20 +64,15 @@
   background-color:#121116;
   border: 2px solid #ff004f;
 }
-
-.rightImage {
+ .rightImage {
   text-align: center;
+margin-right: 10rem;
 }
 
-.logoText {
-  margin-top: 1rem;
-  font-size: 3.75rem;
-  font-weight: bold;
-  color: white;
-}
 
 .whyUsSection {
   text-align: center;
+  margin: 4rem 3rem;
 }
 
 .whyTitle {
@@ -145,6 +141,7 @@
   background-color: #14110f;
   padding: .4rem .2rem;
   color: white;
+  margin: 4rem 3rem;
 }
 .teamTitle {
   color:#B30000;
@@ -260,6 +257,7 @@
   padding: 4rem 2rem;
   color: white;
 margin-top: 30px;
+margin: 4rem 3rem;
 
 }
 
