@@ -2,6 +2,7 @@
 import { useState, useEffect } from 'react';
 import Image from 'next/image';
 import { montserrat, poppins, openSans } from '@/lib/fonts';
+import AppStoreButtons from '../components/AppStoreButtons';
 
 const GameDetail = () => {
   const [currentIndex, setCurrentIndex] = useState(0);
@@ -149,7 +150,7 @@ const GameDetail = () => {
         <span className={`text-gray-300 text-lg font-medium mr-2${poppins.className}`}>Trailer:</span>
         
         
-        <div className="w-full max-w-4xl mx-auto relative z-10 border-2 border-[#B30000] rounded-xl">
+        <div className="w-full max-w-4xl mx-auto relative z-10 border-2 border-[#B30000] rounded-xl mb-6">
           <div className="aspect-video w-full">
             <iframe
               className="w-full h-full rounded-2xl shadow-lg"
@@ -160,6 +161,10 @@ const GameDetail = () => {
             ></iframe>
           </div>
         </div>
+        <div className='flex justify-center'>
+          <AppStoreButtons/>
+        </div>
+        
       </div>
     </div>
   );

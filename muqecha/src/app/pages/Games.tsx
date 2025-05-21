@@ -12,7 +12,7 @@ const Games = () => {
       description: "Our first major release. A unique adventure through a vibrant world of color and sound.",
       image: "/lomi.png",
       alt: "Game 1",
-      link: "/games/detail",
+      link: "/games/detail1",
       date: "Jan 24, 2025",
       status: "coming soon"
     },
@@ -22,7 +22,7 @@ const Games = () => {
       description: "The sequel expands on the universe with new characters and an epic storyline.",
       image: "/img2.png",
       alt: "Game 2",
-      link: "/games/2",
+      link: "/games/detail2",
       date: "Jul, 2025",
       status: "In development"
     },
