@@ -1,5 +1,6 @@
 
 
+
 .main {
   background-color: #121116;
   color: white;
@@ -44,10 +45,10 @@
 
 
 .description {
-  color: #b3b3b3;
+  color: white;
   margin-bottom: 2rem;
   line-height: 1.6;
-  font-family: 'Inter', sans-serif;
+  font-family: 'Inter', sans-serif,;
 }
 
 .cta {
@@ -88,7 +89,7 @@ margin-right: 10rem;
   gap: 2rem;
   justify-items: center;
   margin-bottom: 4rem;
-}
+} 
 
 .card {
   background-color: #1a1a1a;
@@ -100,7 +101,12 @@ margin-right: 10rem;
   transition: transform 0.3s ease ,filter 0.3s ease;
   transition: all 0.3s ease-in-out;
   overflow: hidden;
-}
+} 
+ 
+
+
+
+
 .card:hover{
   background-color: #0d0d0d;
   transform: scale(1.05);
@@ -136,6 +142,7 @@ margin-right: 10rem;
   border: 2px solid #ff004f;
  
 }
+
 
 .teamSection {
   background-color: #14110f;
@@ -391,7 +398,7 @@ padding-right: 2rem;
   border: 2px solid #ff004f;
 }
 
-/* Hover + click styles */
+
 .imageWrappe {
   width: 400px;
   height: 400px;
@@ -421,4 +428,157 @@ padding-right: 2rem;
   max-width: 400px;        
   max-height: 400px;
   display: block;
+}
+/* -------------------- RESPONSIVE STYLES -------------------- */
+@media (max-width: 1024px) {
+  .heroSection {
+    flex-direction: column;
+    align-items: center;
+    margin: 2rem 1rem;
+    text-align: center;
+  }
+
+  .leftContent {
+    max-width: 100%;
+  }
+
+  .rightImage {
+    margin: 2rem 0 0 0;
+  }
+
+  .title {
+    font-size: 2.5rem;
+    margin-top: 2rem;
+  }
+
+  .description {
+    font-size: 1rem;
+  }
+
+  .cardsContainer {
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  }
+
+  .profileContainer {
+    flex-direction: column;
+    align-items: center;
+    margin-left: 0;
+    gap: 2rem;
+  }
+
+  .grid {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .topRow {
+    flex-direction: column;
+  }
+
+  .container {
+    padding: 1rem;
+  }
+
+  .galleryContainer {
+    padding: 1rem;
+  }
+
+  .row {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .carouselImages {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .carouselImg {
+    max-width: 100%;
+    height: auto;
+  }
+
+  .carouselWrapper {
+    padding: 0 1rem;
+  }
+}
+
+@media (max-width: 600px) {
+  .title {
+    font-size: 2rem;
+  }
+
+  .whyTitle,
+  .teamTitle,
+  .carouselTitle {
+    font-size: 1.75rem;
+  }
+
+  .name,
+  .artistName {
+    font-size: 1.5rem;
+  }
+
+  .roles,
+  .artistRoles {
+    font-size: 1rem;
+
+  }
+
+  .card {
+    padding: 1.5rem;
+   
+  }
+
+  .card h3 {
+    font-size: 1.125rem;
+  }
+
+  .card p {
+    font-size: 0.95rem;
+  }
+
+  .cardButton {
+    float: none;
+    display: block;
+    margin: 0 auto;
+  }
+
+  .arrowBtn,
+  .arrowBtnActive {
+    font-size: 1.2rem;
+  }
+
+  .carouselControls {
+    gap: 1rem;
+  }
+}
+
+
+
+@media (max-width: 480px) {
+  .whyTitle {
+    font-size: 1.7rem;
+  }
+
+  .whyUsSection {
+    margin: 2rem 1rem;
+  }
+
+  .card {
+    padding: 1.2rem;
+  }
+
+  .card h3 {
+    font-size: 1rem;
+  }
+
+  .card p {
+    font-size: 0.9rem;
+  }
+
+  .cardButton {
+    width: 100%;
+    padding: 0.8rem 0;
+  }
 }
