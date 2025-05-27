@@ -3,7 +3,9 @@ import { useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import React from 'react';
+import { motion } from 'framer-motion';
 import styles from './About.module.css';
+
 
 const images = [
   '/studio1.jpg',
@@ -13,6 +15,7 @@ const images = [
 ];
 const About = () => {
 
+  
   const [expandedCard, setExpandedCard] = useState<number | null>(null);
 
 
@@ -77,13 +80,27 @@ const cards = [
 
            
          
-          <h1 className={styles.title}>Welcome To Muqecha Game Studio.</h1>
-          <p className={styles.description}>
-           we believe games are more than just entertainment — they’re powerful tools for storytelling, creativity, and connection. 
-          Based in Ethiopia, we are a passionate team of developers, 
-          artists, and storytellers dedicated to crafting immersive gaming
-           experiences that inspire and engage players around the world.
-          </p>
+          <motion.h1
+  className={styles.title}
+  initial={{ opacity: 0, y: -50 }}
+  animate={{ opacity: 1, y: 0 }}
+  transition={{ duration: 0.8 }}
+>
+  Welcome To Muqecha Game Studio.
+</motion.h1>
+
+<motion.p
+  className={styles.description}
+  initial={{ opacity: 0 }}
+  animate={{ opacity: 1 }}
+  transition={{ delay: 0.5, duration: 1 }}
+>
+  we believe games are more than just entertainment — they’re powerful tools for storytelling, creativity, and connection. 
+  Based in Ethiopia, we are a passionate team of developers, 
+  artists, and storytellers dedicated to crafting immersive gaming
+  experiences that inspire and engage players around the world.
+</motion.p>
+
           <Link href="#">
             <button className={styles.cta}>Get in touch →</button>
           </Link>
@@ -92,11 +109,15 @@ const cards = [
        
 
           
-<div className={styles.rightImage}>
+<motion.div
+  className={styles.rightImage}
+  initial={{ opacity: 0, scale: 0.8 }}
+  animate={{ opacity: 1, scale: 1 }}
+  transition={{ duration: 0.8, delay: 0.3 }}
+>
   <Image src="/Asset 19@2x.png" alt="Muqecha Studios" width={150} height={100} />
-  
-  {/* <h2 className={styles.logoText}>Muqecha Studios</h2> */}
-</div>
+</motion.div>
+
 
          
       </section>
