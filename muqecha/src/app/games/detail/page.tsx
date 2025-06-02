@@ -1,4 +1,4 @@
-import GameDetail from "@/app/pages/GameDetail2";
+import GameDetail from "@/app/pages/GameDetail";
 
 
 export default function Home() {
