@@ -14,7 +14,7 @@ interface AppStoreButtonsProps {
 
 export default function AppStoreButtons({
   className,
-  playStoreUrl = "https://play.google.com/store/apps",
+  playStoreUrl = "https://play.google.com/store/apps/details?id=com.MuqechaStudios.Lomi",
   appStoreUrl = "https://apps.apple.com/",
 }: AppStoreButtonsProps) {
   return (
