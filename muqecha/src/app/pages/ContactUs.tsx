@@ -1,4 +1,7 @@
 "use client";
+import { useState } from "react";
+import type React from "react";
+
 import { Button } from "@/components/ui/button";
 import Link from "next/link";
 import {
@@ -9,8 +12,62 @@ import {
 } from "react-icons/fa";
 import { ChevronRight, PhoneCall, MapPinned } from "lucide-react";
 import { motion } from "framer-motion";
+import { submitContactForm } from "@/app/services/api";
 
 const ContactUs = () => {
+  const [formData, setFormData] = useState({
+    firstName: "",
+    lastName: "",
+    email: "",
+    message: "",
+  });
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [submitStatus, setSubmitStatus] = useState<{
+    success?: boolean;
+    message?: string;
+  }>({});
+
+  const handleChange = (
+    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
+  ) => {
+    const { id, value } = e.target;
+    setFormData((prev) => ({ ...prev, [id]: value }));
+  };
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+
+    try {
+      setIsSubmitting(true);
+      await submitContactForm(formData);
+
+      setSubmitStatus({
+        success: true,
+        message: "Thank you for your message! We'll get back to you soon.",
+      });
+
+      // Reset form
+      setFormData({
+        firstName: "",
+        lastName: "",
+        email: "",
+        message: "",
+      });
+    } catch (error) {
+      setSubmitStatus({
+        success: false,
+        message: "Failed to send your message. Please try again later.",
+      });
+    } finally {
+      setIsSubmitting(false);
+
+      // Clear status after 5 seconds
+      setTimeout(() => {
+        setSubmitStatus({});
+      }, 5000);
+    }
+  };
+
   return (
     <section className="bg-[#121116] text-white">
       <main>
@@ -34,7 +91,7 @@ const ContactUs = () => {
             </h2>
             <p className="text-sm font-medium max-w-xl font-body">
               Have a question, idea, or collaboration in mind? Drop us a message
-              — we’d love to hear from you!
+              — we'd love to hear from you!
             </p>
           </div>
         </motion.div>
@@ -46,39 +103,50 @@ const ContactUs = () => {
           viewport={{ once: true }}
           className="px-6"
         >
-          {/* <div className="text-center mt-20">
-            <h1 className="text-3xl md:text-4xl font-display font-bold text-[#B30000] pb-4">
-              Say Hello
-            </h1>
-            <p className="text-sm font-medium max-w-2xl mx-auto font-body">
-              Whether it’s feedback, partnership, or just saying hi — we’re all
-              ears. Let’s connect!
-            </p>
-          </div> */}
-
           <div className="flex justify-center mt-10">
-            <form className="w-full max-w-3xl bg-[#B30000]/10 backdrop-blur-sm p-8 rounded-xl shadow-md border border-[#B30000]/30 font-body">
+            <form
+              className="w-full max-w-3xl bg-[#B30000]/10 backdrop-blur-sm p-8 rounded-xl shadow-md border border-[#B30000]/30 font-body"
+              onSubmit={handleSubmit}
+            >
+              {submitStatus.message && (
+                <div
+                  className={`mb-6 p-4 rounded-md ${
+                    submitStatus.success
+                      ? "bg-green-500/20 text-green-100"
+                      : "bg-red-500/20 text-red-100"
+                  }`}
+                >
+                  {submitStatus.message}
+                </div>
+              )}
+
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 <div>
-                  <label htmlFor="first-name" className="text-sm font-semibold">
+                  <label htmlFor="firstName" className="text-sm font-semibold">
                     First Name
                   </label>
                   <input
                     type="text"
-                    id="first-name"
+                    id="firstName"
+                    value={formData.firstName}
+                    onChange={handleChange}
                     placeholder="John"
                     className="mt-2 w-full bg-transparent border-2 border-white rounded-md px-4 py-2 focus:ring-2 focus:ring-[#B30000] outline-none transition"
+                    required
                   />
                 </div>
                 <div>
-                  <label htmlFor="last-name" className="text-sm font-semibold">
+                  <label htmlFor="lastName" className="text-sm font-semibold">
                     Last Name
                   </label>
                   <input
                     type="text"
-                    id="last-name"
+                    id="lastName"
+                    value={formData.lastName}
+                    onChange={handleChange}
                     placeholder="Doe"
                     className="mt-2 w-full bg-transparent border-2 border-white rounded-md px-4 py-2 focus:ring-2 focus:ring-[#B30000] outline-none transition"
+                    required
                   />
                 </div>
               </div>
@@ -90,8 +158,11 @@ const ContactUs = () => {
                 <input
                   type="email"
                   id="email"
+                  value={formData.email}
+                  onChange={handleChange}
                   placeholder="example@muqecha.com"
                   className="mt-2 w-full bg-transparent border-2 border-white rounded-md px-4 py-2 focus:ring-2 focus:ring-[#B30000] outline-none transition"
+                  required
                 />
               </div>
 
@@ -101,17 +172,28 @@ const ContactUs = () => {
                 </label>
                 <textarea
                   id="message"
+                  value={formData.message}
+                  onChange={handleChange}
                   placeholder="Write your message here"
                   className="mt-2 w-full h-32 resize-none bg-transparent border-2 border-white rounded-md px-4 py-2 focus:ring-2 focus:ring-[#B30000] outline-none transition"
+                  required
                 />
               </div>
 
               <div className="mt-6 flex justify-end">
                 <Button
                   type="submit"
-                  className="bg-[#B30000] text-white font-bold py-3 px-8 rounded-md hover:bg-red-600 transition duration-300 ease-in-out focus:outline-none focus:ring-4 focus:ring-red-500 font-display"
+                  disabled={isSubmitting}
+                  className="bg-[#B30000] text-white font-bold py-3 px-8 rounded-md hover:bg-red-600 transition duration-300 ease-in-out focus:outline-none focus:ring-4 focus:ring-red-500 font-display disabled:opacity-70"
                 >
-                  Get in Touch
+                  {isSubmitting ? (
+                    <span className="flex items-center gap-2">
+                      <span className="h-4 w-4 border-2 border-white border-t-transparent rounded-full animate-spin"></span>
+                      Sending...
+                    </span>
+                  ) : (
+                    "Get in Touch"
+                  )}
                 </Button>
               </div>
             </form>
@@ -130,8 +212,8 @@ const ContactUs = () => {
               Say Hello
             </h1>
             <p className="text-sm font-medium max-w-2xl mx-auto font-body">
-              Whether it’s feedback, partnership, or just saying hi — we’re all
-              ears. Let’s connect!
+              Whether it&apos;s feedback, partnership, or just saying hi —
+              we&apos;re all ears. Let&apos;s connect!
             </p>
           </div>
 
@@ -151,9 +233,10 @@ const ContactUs = () => {
           whileInView={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.3, duration: 0.6 }}
           viewport={{ once: true }}
-          className="flex flex-col bg-[#121116] md:flex-row items-center justify-center gap-10 py-16 text-center md:text-left px-6"
+          className="flex flex-col bg-[#121116] md:flex-row items-center md:items-stretch justify-center gap-10 py-16 text-center md:text-left px-6"
         >
-          <div className="flex flex-col items-center md:items-start border-b-2 md:border-b-0 md:border-r-2 border-[#B30000] pb-6 md:pb-0 pr-0 md:pr-12">
+          {/* Section 1 */}
+          <div className="flex flex-col items-center md:items-start">
             <p className="text-lg font-semibold font-body">Follow Us</p>
             <div className="flex space-x-4 mt-4">
               {[
@@ -175,15 +258,26 @@ const ContactUs = () => {
             </div>
           </div>
 
+          {/* Divider */}
+          <div className="w-full h-[2px] bg-[#B30000] md:w-[2px] md:h-auto" />
+
+          {/* Section 2 */}
           <div className="flex items-center gap-4 font-body">
             <PhoneCall strokeWidth={1.25} />
             <p className="font-medium">+251 938 040 352</p>
           </div>
 
-          <div className="flex items-center gap-4 border-t-2 md:border-t-0 md:border-l-2 border-[#B30000] pt-6 md:pt-0 md:pl-12 font-body">
+          {/* Divider */}
+          <div className="w-full h-[2px] bg-[#B30000] md:w-[2px] md:h-auto" />
+
+          {/* Section 3 */}
+          <div className="flex items-center gap-4 font-body">
             <MapPinned strokeWidth={1.25} />
-            <p className="font-medium">Mexico, Addis Ababa</p>
+            <p className="font-medium">Piasa, Addis Ababa</p>
           </div>
+
+          {/* Divider */}
+          <div className="w-full h-[2px] bg-[#B30000] md:w-[2px] md:h-auto" />
         </motion.div>
       </main>
     </section>
