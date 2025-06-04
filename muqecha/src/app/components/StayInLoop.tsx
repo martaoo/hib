@@ -6,26 +6,32 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { useState } from "react";
 import { Send } from "lucide-react";
+import { subscribeToNewsletter } from "@/app/services/api";
 
 const StayInLoop = () => {
   const [email, setEmail] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSuccess, setIsSuccess] = useState(false);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!email) return;
 
-    setIsSubmitting(true);
-    // Simulate API call
-    setTimeout(() => {
-      setIsSubmitting(false);
+    try {
+      setIsSubmitting(true);
+      await subscribeToNewsletter(email);
+
       setIsSuccess(true);
       setEmail("");
 
       // Reset success message after 3 seconds
       setTimeout(() => setIsSuccess(false), 3000);
-    }, 1000);
+    } catch (error) {
+      console.error("Subscription failed:", error);
+      // You can add error handling here if needed
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
