@@ -6,7 +6,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { useState } from "react";
 import { Send } from "lucide-react";
-import { subscribeToNewsletter } from "@/app/services/api";
+import { subscribeToNewsletter } from "@/services/api";
 
 const StayInLoop = () => {
   const [email, setEmail] = useState("");
