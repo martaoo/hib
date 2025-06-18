@@ -12,7 +12,7 @@ import {
 } from "react-icons/fa";
 import { ChevronRight, PhoneCall, MapPinned } from "lucide-react";
 import { motion } from "framer-motion";
-import { submitContactForm } from "@/app/services/api";
+import { submitContactForm } from "@/services/api";
 
 const ContactUs = () => {
   const [formData, setFormData] = useState({
@@ -39,7 +39,12 @@ const ContactUs = () => {
 
     try {
       setIsSubmitting(true);
-      await submitContactForm(formData);
+      setSubmitStatus({}); // Clear previous status
+
+      console.log("Submitting form data:", formData);
+
+      const result = await submitContactForm(formData);
+      console.log("Form submission result:", result);
 
       setSubmitStatus({
         success: true,
@@ -54,9 +59,13 @@ const ContactUs = () => {
         message: "",
       });
     } catch (error) {
+      console.error("Form submission error:", error);
       setSubmitStatus({
         success: false,
-        message: "Failed to send your message. Please try again later.",
+        message:
+          error instanceof Error
+            ? error.message
+            : "Failed to send your message. Please try again later.",
       });
     } finally {
       setIsSubmitting(false);
@@ -91,7 +100,7 @@ const ContactUs = () => {
             </h2>
             <p className="text-sm font-medium max-w-xl font-body">
               Have a question, idea, or collaboration in mind? Drop us a message
-              — we'd love to hear from you!
+              — we&apos;d love to hear from you!
             </p>
           </div>
         </motion.div>
@@ -130,7 +139,7 @@ const ContactUs = () => {
                     id="firstName"
                     value={formData.firstName}
                     onChange={handleChange}
-                    placeholder="John"
+                    placeholder="Abebe"
                     className="mt-2 w-full bg-transparent border-2 border-white rounded-md px-4 py-2 focus:ring-2 focus:ring-[#B30000] outline-none transition"
                     required
                   />
@@ -144,7 +153,7 @@ const ContactUs = () => {
                     id="lastName"
                     value={formData.lastName}
                     onChange={handleChange}
-                    placeholder="Doe"
+                    placeholder="kebede"
                     className="mt-2 w-full bg-transparent border-2 border-white rounded-md px-4 py-2 focus:ring-2 focus:ring-[#B30000] outline-none transition"
                     required
                   />
@@ -217,7 +226,7 @@ const ContactUs = () => {
             </p>
           </div>
 
-          <div className=" aspect-video rounded-2xl overflow-hidden shadow-lg shadow-[#B30000]/30 border border-[#B30000]/30">
+          <div className="aspect-video rounded-2xl overflow-hidden shadow-lg shadow-[#B30000]/30 border border-[#B30000]/30">
             <iframe
               src="https://www.google.com/maps/embed?pb=!1m13!1m8!1m3!1d7880.757333904172!2d38.754078!3d9.029179!3m2!1i1024!2i768!4f13.1!3m2!1m1!2zOcKwMDEnNDUuMCJOIDM4wrA0NScxNC43IkU!5e0!3m2!1sen!2set!4v1746139405520!5m2!1sen!2set"
               className="lg:w-200 h-full border-0 md:w-fill"
@@ -233,10 +242,9 @@ const ContactUs = () => {
           whileInView={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.3, duration: 0.6 }}
           viewport={{ once: true }}
-          className="flex flex-col bg-[#121116] md:flex-row items-center md:items-stretch justify-center gap-10 py-16 text-center md:text-left px-6"
+          className="flex flex-col bg-[#121116] md:flex-row items-center justify-center gap-10 py-16 text-center md:text-left px-6"
         >
-          {/* Section 1 */}
-          <div className="flex flex-col items-center md:items-start">
+          <div className="flex flex-col items-center md:items-start border-b-2 md:border-b-0 md:border-r-2 border-[#B30000] pb-6 md:pb-0 pr-0 md:pr-12">
             <p className="text-lg font-semibold font-body">Follow Us</p>
             <div className="flex space-x-4 mt-4">
               {[
@@ -258,26 +266,15 @@ const ContactUs = () => {
             </div>
           </div>
 
-          {/* Divider */}
-          <div className="w-full h-[2px] bg-[#B30000] md:w-[2px] md:h-auto" />
-
-          {/* Section 2 */}
           <div className="flex items-center gap-4 font-body">
             <PhoneCall strokeWidth={1.25} />
             <p className="font-medium">+251 938 040 352</p>
           </div>
 
-          {/* Divider */}
-          <div className="w-full h-[2px] bg-[#B30000] md:w-[2px] md:h-auto" />
-
-          {/* Section 3 */}
-          <div className="flex items-center gap-4 font-body">
+          <div className="flex items-center gap-4 border-t-2 md:border-t-0 md:border-l-2 border-[#B30000] pt-6 md:pt-0 md:pl-12 font-body">
             <MapPinned strokeWidth={1.25} />
-            <p className="font-medium">Piasa, Addis Ababa</p>
+            <p className="font-medium">Mexico, Addis Ababa</p>
           </div>
-
-          {/* Divider */}
-          <div className="w-full h-[2px] bg-[#B30000] md:w-[2px] md:h-auto" />
         </motion.div>
       </main>
     </section>
