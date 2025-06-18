@@ -59,7 +59,7 @@ const Footer = () => {
         {/* Column 3: Contact Us */}
         <div>
           <h3 className="text-lg font-bold mb-4 font-display">Contact us</h3>
-          <p className="text-sm font-body">Address: Mexico, Addis Ababa</p>
+          <p className="text-sm font-body">Address: Piasa, Addis Ababa</p>
           <p className="text-sm mt-2 font-body">
             Email:{" "}
             <a
