@@ -1,5 +1,4 @@
 "use client";
-
 import { useState, useEffect } from "react";
 import { motion } from "framer-motion";
 import { ChevronDown, ChevronUp, Calendar, Clock } from "lucide-react";
@@ -16,7 +15,6 @@ export default function GameTimeline() {
   const [selectedGame, setSelectedGame] = useState<string | null>(null);
   const [mounted, setMounted] = useState(false);
 
-  // Get current date for progress calculation
   const currentDate = new Date();
 
   const games: Game[] = [

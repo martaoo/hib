@@ -6,20 +6,14 @@ import React from 'react';
 import { motion } from 'framer-motion';
 import styles from './About.module.css';
 
-
 const images = [
   '/studio1.jpg',
   '/studio2.jpg',
   '/studio3.jpg',
   '/studio4.jpg'
 ];
-const About = () => {
-
-  
+const About = () => {  
   const [expandedCard, setExpandedCard] = useState<number | null>(null);
-
-
-
 const cards = [
   {
     title: 'Fresh Ideas',
@@ -41,10 +35,8 @@ const cards = [
     fullText: `Meeting deadlines is part of our culture. We use agile methodologies and robust planning tools to make sure our 
         projects stay on track. From concept to deployment, we prioritize efficiency and clarity to deliver high-quality 
         games on schedule — without compromising creativity.`
-  }
-];
-
-
+   }
+]
   const [currentIndex, setCurrentIndex] = useState(0);
   const total = images.length;
 
@@ -76,11 +68,8 @@ const cards = [
   <Link href="/"> <span>Home</span></Link>
   <span className={styles.arrow}>&gt;</span>
   <span className={styles.highlight}> About us </span>
-</div>
-
-           
-         
-          <motion.h1
+</div>    
+         <motion.h1
   className={styles.title}
   initial={{ opacity: 0, y: -50 }}
   animate={{ opacity: 1, y: 0 }}
@@ -101,7 +90,7 @@ const cards = [
   experiences that inspire and engage players around the world.
 </motion.p>
 
-          <Link href="#">
+          <Link href="/contact">
             <button className={styles.cta}>Get in touch →</button>
           </Link>
         </div>
@@ -117,11 +106,7 @@ const cards = [
 >
   <Image src="/Asset 19@2x.png" alt="Muqecha Studios" width={150} height={100} />
 </motion.div>
-
-
-         
-      </section>
-
+  </section>
       <section className={styles.whyUsSection}>
   <h2 className={styles.whyTitle}>Why work with us</h2>
   <div className={styles.cardsContainer}>
@@ -143,9 +128,6 @@ const cards = [
     ))}
   </div>
 </section>
-
-
-
       {/* Team Member Section */}
 <section className={styles.teamSection}>
 <h2 className={styles.teamTitle}>Our Team</h2>
