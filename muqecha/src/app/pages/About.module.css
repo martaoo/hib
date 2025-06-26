@@ -157,19 +157,16 @@ margin-right: 10rem;
   font-size: 2.5rem;
   margin-bottom: 2rem;
 }
-
-.profileContainer {
+.teamContainer {
   display: flex;
   gap: 6rem;
   align-items: center;
   justify-content: center;
   flex-wrap: wrap;
-  margin-left: 2.5rem;
 }
 
 .profileImage {
   flex-shrink:0;
-  margin-right: 2.5rem;
 }
 
 .roundedImage {
@@ -271,12 +268,17 @@ margin: 4rem 3rem;
 
 }
 
-
+.artistContainer {
+  display: flex;
+  gap: 6rem;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+}
 
 .artistImage {
   flex-shrink: 0;
-padding-right: 2rem;
-  
+  padding-right:10px ;
 }
 
 .artistInfo {

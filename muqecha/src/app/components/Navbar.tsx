@@ -3,9 +3,12 @@
 import { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
+import { usePathname } from "next/navigation";
 
 const Navbar = () => {
   const [navIsOpened, setNavIsOpened] = useState(false);
+  const pathname = usePathname();
+
   const closeNavbar = () => {
     setNavIsOpened(false);
   };
@@ -13,6 +16,25 @@ const Navbar = () => {
   const toggleNavbar = () => {
     setNavIsOpened((navIsOpened) => !navIsOpened);
   };
+
+  const isActiveLink = (href: string) => {
+    if (href === "/") {
+      return pathname === "/";
+    }
+    return pathname.startsWith(href);
+  };
+
+  const getLinkClassName = (href: string) => {
+    const baseClasses =
+      "relative py-2.5 duration-300 ease-linear after:absolute after:w-full after:left-0 after:bottom-0 after:h-px after:rounded-md after:origin-left after:ease-linear after:duration-300 after:bg-[#B30000]";
+
+    if (isActiveLink(href)) {
+      return `${baseClasses} text-[#B30000] after:scale-x-100`;
+    }
+
+    return `${baseClasses} text-white after:scale-x-0 hover:after:scale-x-100 focus:after:scale-x-100`;
+  };
+
   return (
     <>
       <div
@@ -50,7 +72,7 @@ const Navbar = () => {
                 <Link
                   href="/"
                   onClick={closeNavbar}
-                  className="relative py-2.5 duration-300 ease-linear text-white after:absolute after:w-full after:left-0 after:bottom-0 after:h-px after:rounded-md after:origin-left after:ease-linear after:duration-300 after:scale-x-0 hover:after:scale-x-100 focus:after:scale-x-100 after:bg-[#B30000]"
+                  className={getLinkClassName("/")}
                 >
                   Home
                 </Link>
@@ -59,7 +81,7 @@ const Navbar = () => {
                 <Link
                   href="/about"
                   onClick={closeNavbar}
-                  className="relative py-2.5 duration-300 ease-linear text-white after:absolute after:w-full after:left-0 after:bottom-0 after:h-px after:rounded-md after:origin-left after:ease-linear after:duration-300 after:scale-x-0 hover:after:scale-x-100 focus:after:scale-x-100 after:bg-[#B30000]"
+                  className={getLinkClassName("/about")}
                 >
                   About Us
                 </Link>
@@ -68,7 +90,7 @@ const Navbar = () => {
                 <Link
                   href="/games"
                   onClick={closeNavbar}
-                  className="relative py-2.5 duration-300 ease-linear text-white after:absolute after:w-full after:left-0 after:bottom-0 after:h-px after:rounded-md after:origin-left after:ease-linear after:duration-300 after:scale-x-0 hover:after:scale-x-100 focus:after:scale-x-100 after:bg-[#B30000]"
+                  className={getLinkClassName("/games")}
                 >
                   Games
                 </Link>
@@ -77,7 +99,7 @@ const Navbar = () => {
                 <Link
                   href="/blogs"
                   onClick={closeNavbar}
-                  className="relative py-2.5 duration-300 ease-linear text-white after:absolute after:w-full after:left-0 after:bottom-0 after:h-px after:rounded-md after:origin-left after:ease-linear after:duration-300 after:scale-x-0 hover:after:scale-x-100 focus:after:scale-x-100 after:bg-[#B30000]"
+                  className={getLinkClassName("/blogs")}
                 >
                   Blogs
                 </Link>
